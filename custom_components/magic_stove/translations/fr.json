@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter un poêle",
+        "description": "Télémétrie via le cloud Brahma (FTP). Les identifiants se trouvent dans magic_stove_ftp.json à la racine de la configuration Home Assistant.",
+        "data": {
+          "name": "Nom",
+          "stove_id": "Identifiant du poêle (adresse MAC, 12 caractères)",
+          "interval": "Intervalle de rafraîchissement (secondes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_id": "Identifiant hexadécimal de 12 caractères requis"
+    },
+    "abort": {
+      "already_configured": "Poêle déjà configuré"
+    }
+  }
+}

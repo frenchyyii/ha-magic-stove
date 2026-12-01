@@ -1,0 +1,7 @@
+{
+  "aabbccddeeff": {
+    "username": "IDENTIFIANT_FTP",
+    "password": "MOT_DE_PASSE_FTP",
+    "tls": true
+  }
+}

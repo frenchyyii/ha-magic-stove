@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a stove",
+        "description": "Telemetry through the Brahma cloud (FTP). Credentials are read from magic_stove_ftp.json in the Home Assistant config folder.",
+        "data": {
+          "name": "Name",
+          "stove_id": "Stove ID (MAC address, 12 characters)",
+          "interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_id": "A 12-character hexadecimal ID is required"
+    },
+    "abort": {
+      "already_configured": "Stove already configured"
+    }
+  }
+}

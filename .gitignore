@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Ne jamais publier les identifiants FTP
+magic_stove_ftp.json
