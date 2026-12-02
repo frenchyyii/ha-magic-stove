@@ -11,14 +11,22 @@ def decode(raw, config_raw=None, stove_id=None):
     f = raw.strip().split(";")
     if len(f) < 11:
         raise ValueError("Trame realtime inattendue")
-    state = int(f[6], 16)
-    error = int(f[9], 16)
+    def parse(index, base, name):
+        try:
+            return int(f[index], base)
+        except ValueError as exc:
+            raise ValueError("Invalid telemetry field: " + name) from exc
+
+    state = parse(6, 16, "state")
+    if state < 0:
+        raise ValueError("Negative state code")
+    error = parse(9, 16, "error_code")
     data = {
         "state_code": state,
         "state": STATES[state] if state < len(STATES) else "Inconnu (%d)" % state,
-        "power": int(f[3]),
-        "setpoint": int(f[4], 16),
-        "ambient": int(f[5], 16),
+        "power": parse(3, 10, "power"),
+        "setpoint": parse(4, 16, "setpoint"),
+        "ambient": parse(5, 16, "ambient"),
         "error_code": error,
         "running": state not in (0, 1),
         "error_active": error != 0,

@@ -1,5 +1,6 @@
 """Magic Stove - intégration Home Assistant pour poêles Brahma BTouchPellet (Bestove)."""
 
+import asyncio
 from datetime import timedelta
 from pathlib import Path
 import logging
@@ -25,10 +26,14 @@ async def async_setup_entry(hass, entry):
         return decode(realtime, config, stove_id)
 
     async def update():
-        try:
-            return await hass.async_add_executor_job(read)
-        except Exception as exc:
-            raise UpdateFailed("Telemetry error: %s" % type(exc).__name__) from exc
+        for attempt in range(3):
+            try:
+                return await hass.async_add_executor_job(read)
+            except Exception as exc:
+                detail = str(exc) if type(exc) is ValueError and str(exc).startswith(("Invalid telemetry field:", "Trame realtime", "Negative state", "FTP telemetry unavailable:", "Oversized file")) else type(exc).__name__
+                if attempt == 2:
+                    raise UpdateFailed("Telemetry error: %s" % detail) from exc
+                await asyncio.sleep(2)
 
     coordinator = DataUpdateCoordinator(
         hass, _LOGGER, name=entry.title, update_method=update,

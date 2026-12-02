@@ -55,7 +55,7 @@ def fetch(credentials, stove_id):
             config = None
         return realtime, config
     except ftplib.all_errors as exc:
-        raise ValueError("FTP telemetry unavailable: %s" % exc) from exc
+        raise ValueError("FTP telemetry unavailable: %s" % type(exc).__name__) from exc
     finally:
         c.close()
 
