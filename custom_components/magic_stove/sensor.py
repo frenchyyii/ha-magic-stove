@@ -16,6 +16,7 @@ SENSORS = [
      SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT, None, None),
     ("power", "Debit pellet", None, None, SensorStateClass.MEASUREMENT, "mdi:fire", None),
     ("state", "Etat", None, None, None, "mdi:stove", None),
+    ("mode", "Mode actuel", None, None, None, "mdi:thermostat-auto", None),
     ("error_code", "Defaut", None, None, None, "mdi:alert-circle", None),
     ("state_code", "Code etat", None, None, None, "mdi:numeric",
      EntityCategory.DIAGNOSTIC),

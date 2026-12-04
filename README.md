@@ -11,16 +11,29 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
 | Consigne | capteur | consigne lue sur le poêle (°C) |
 | Débit pellet | capteur | niveau de puissance |
 | État | capteur | Arrêt, Prêt, Allumage, Combustion, Refroidissement… |
+| Mode actuel | capteur | Auto ou Manuel, lu sur le poêle |
 | Défaut | capteur | code défaut (0 = aucun) |
 | Code état | capteur (diagnostic) | code brut de l'état |
 | En marche | capteur binaire | vrai dès que le poêle n'est ni à l'arrêt ni prêt |
 | Défaut actif | capteur binaire | vrai si un code défaut est présent |
 | Commande en attente | capteur binaire (diagnostic) | vrai tant que le poêle n'a pas pris en compte la dernière commande |
 | Consigne cible | nombre (5–35 °C) | envoie une nouvelle consigne au poêle |
+| Débit cible | nombre (1–3) | envoie un nouveau niveau de débit pellet |
+| Mode | sélection (Auto / Manuel) | change le mode de fonctionnement |
 
-> Marche/arrêt : pas encore disponible. La commande d'allumage/extinction du
-> BTouchPellet n'est pas encore identifiée ; elle sera ajoutée dès qu'elle
-> aura été relevée sur l'application officielle.
+## ⚠️ Avertissements
+
+- **Les commandes agissent sur le poêle réel.** Consigne, débit et mode
+  réécrivent `config.txt` sur le cloud Brahma ; le poêle les applique en
+  quelques secondes à une minute. Restez à proximité lors des premiers essais.
+- **Débit 3 : à éviter tant qu'il n'est pas confirmé.** Les débits 1 et 2 ont
+  été validés ; le débit 3 n'a été écrit qu'une fois et doit encore être
+  confirmé sur votre poêle (risque d'excès de granulés dans le creuset).
+- Passer en **Auto** peut déclencher un refroidissement si la température
+  ambiante dépasse déjà la consigne : c'est le poêle qui décide.
+- **Marche/arrêt : non disponible.** L'application officielle et la
+  télécommande n'utilisent pas ce canal FTP ; la commande d'allumage /
+  extinction n'est pas identifiée et n'est volontairement pas implémentée.
 
 ## Installation
 
@@ -49,7 +62,40 @@ de la configuration Home Assistant, puis redémarrer.
   `WebServer/BTouchPellet/0001/<ID>/` sur `ftp16.cloud.brahma.it`.
 - Commande : réécriture de `config.txt` avec la MAC du poêle dans le champ 0
   (marqueur « commande en attente ») ; le poêle l'applique en général en
-  une minute environ, puis remet le marqueur à zéro.
+  quelques secondes à une minute, puis remet le marqueur à zéro.
+- À chaque commande, débit, consigne et mode sont **recopiés depuis
+  `realtime.txt`** (état réel du poêle) et seule la valeur demandée change :
+  `config.txt` peut contenir des valeurs périmées, car l'application et la
+  télécommande ne l'écrivent pas.
+- Une erreur FTP 550 juste après une écriture est normale (le poêle réécrit
+  le fichier) : l'envoi est réessayé automatiquement (3 tentatives).
+
+### Format des fichiers (champs séparés par `;`, indexés à partir de 0)
+
+| Champ | `realtime.txt` | `config.txt` |
+|---|---|---|
+| 0 | — | MAC du poêle = commande en attente, `000000000000` sinon |
+| 1 | heure (hex `HH:MM`) | heure de la commande (hex) |
+| 2 | jour | jour de la semaine |
+| 3 | débit (décimal 1–3) | débit demandé (décimal 1–3) |
+| 4 | consigne (hex, °C) | consigne demandée (hex, °C) |
+| 5 | température ambiante (hex, °C) | mode demandé (1 auto / 0 manuel) |
+| 6 | état (hex : 05 combustion, 09 refroidissement…) | inconnu |
+| 7 | mode (1 auto / 0 manuel) | — |
+| 9 | code défaut (hex) | — |
+
+`log.txt` : `origine;heure;jour;valeur`, où `valeur` est la nouvelle valeur
+(0x24/0x25/0x26 = débit 1/2/3, 0x15–0x18 ≈ consigne 21–24 °C, 03 = passage
+en auto, 02 = retour en manuel). L'origine `FFFFFFFFFFFF` correspond à
+l'application ou à la télécommande, la MAC à une écriture de l'intégration.
+Le journal et `realtime.txt` arrivent avec un peu de retard.
+
+## Historique
+
+- **0.4.0** : réglage du débit (1–3) et du mode Auto/Manuel, capteur « Mode
+  actuel », recopie de l'état réel avant chaque commande, nouvel essai
+  automatique sur erreur FTP 550.
+- **0.3.0** : télémétrie et consigne.
 
 ## Tests
 
