@@ -84,7 +84,26 @@ def test_build_keeps_length():
     assert len(new) == len(IDLE_CONFIG)
 
 
-@pytest.mark.parametrize("kwargs", [{"power": 0}, {"power": 4}, {"mode": 2},
+# realtime au débit maximal 5
+REALTIME_MAX = "000000000000;17:2D;4;5;16;14;05;0;1;00;6;" + "0" * 42 + ";" + BLOB + ";"
+
+
+def test_build_power_bounds_1_to_5():
+    for p in (1, 4, 5):
+        assert fields(decoder.build_config(IDLE_CONFIG, REALTIME, MAC, NOW, power=p))[3] == str(p)
+
+
+def test_is_noop():
+    assert decoder.is_noop(REALTIME_MAX, power=5) is True
+    assert decoder.is_noop(REALTIME_MAX, power=4) is False
+    assert decoder.is_noop(REALTIME, power=1) is True
+    assert decoder.is_noop(REALTIME, setpoint=21) is True
+    assert decoder.is_noop(REALTIME, setpoint=22) is False
+    assert decoder.is_noop(REALTIME, mode="Manuel") is True
+    assert decoder.is_noop(REALTIME, mode="Auto") is False
+
+
+@pytest.mark.parametrize("kwargs", [{"power": 0}, {"power": 6}, {"mode": 2},
                                     {"mode": "Eco"}])
 def test_build_rejects_out_of_range(kwargs):
     with pytest.raises(ValueError):

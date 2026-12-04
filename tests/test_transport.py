@@ -20,7 +20,7 @@ for name in ("decoder", "transport"):
     spec.loader.exec_module(mod)
 transport = sys.modules["ms_pkg.transport"]
 
-from test_decoder import IDLE_CONFIG, MAC, REALTIME  # noqa: E402
+from test_decoder import IDLE_CONFIG, MAC, REALTIME, REALTIME_MAX  # noqa: E402
 
 
 class FakeFTP:
@@ -69,5 +69,33 @@ def test_retry_on_transient_550(monkeypatch, creds):
 def test_gives_up_after_attempts(monkeypatch, creds):
     fake = FakeFTP({"realtime.txt": REALTIME, "config.txt": IDLE_CONFIG}, fail_stor=5)
     with pytest.raises(ValueError):
-        run(monkeypatch, creds, fake, power=1)
+        run(monkeypatch, creds, fake, power=2)
     assert fake.stored == []
+
+
+def test_no_write_when_already_at_max(monkeypatch, creds):
+    fake = FakeFTP({"realtime.txt": REALTIME_MAX, "config.txt": IDLE_CONFIG})
+    assert run(monkeypatch, creds, fake, power=5) is None
+    assert fake.stored == []
+
+
+def test_no_write_when_already_at_min(monkeypatch, creds):
+    fake = FakeFTP({"realtime.txt": REALTIME, "config.txt": IDLE_CONFIG})
+    assert run(monkeypatch, creds, fake, power=1) is None
+    assert fake.stored == []
+
+
+@pytest.mark.parametrize("power", [0, 6])
+def test_out_of_range_rejected_before_connecting(monkeypatch, creds, power):
+    def no_client(settings):
+        raise AssertionError("aucune connexion attendue")
+    monkeypatch.setattr(transport, "_client", no_client)
+    with pytest.raises(ValueError):
+        transport.send_command(creds, MAC, power=power)
+
+
+def test_power_5_from_4_writes(monkeypatch, creds):
+    rt4 = REALTIME_MAX.replace(";5;16;", ";4;16;", 1)
+    fake = FakeFTP({"realtime.txt": rt4, "config.txt": IDLE_CONFIG})
+    run(monkeypatch, creds, fake, power=5)
+    assert fake.stored[0].split(";")[3] == "5"

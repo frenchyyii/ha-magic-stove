@@ -7,7 +7,7 @@ import json
 import re
 import time
 
-from .decoder import build_config
+from .decoder import POWER_MAX, POWER_MIN, build_config, is_noop
 
 HOST = "ftp16.cloud.brahma.it"
 PORT = 21
@@ -74,16 +74,21 @@ def send_command(credentials, stove_id, power=None, setpoint=None, mode=None,
                  attempts=3, delay=3):
     """Réécrit config.txt pour changer débit, consigne et/ou mode.
 
-    Les autres valeurs sont recopiées depuis realtime.txt. Le champ 0 reçoit
-    la MAC du poêle (marqueur « commande en attente »). Une erreur FTP 550
+    Rien n'est écrit si le poêle est déjà à la valeur demandée, et un débit
+    hors de 1-5 est refusé avant toute connexion. Les autres valeurs sont
+    recopiées depuis realtime.txt. Le champ 0 reçoit la MAC du poêle (marqueur « commande en attente »). Une erreur FTP 550
     passagère (fichier en cours de réécriture par le poêle) est réessayée.
     """
+    if power is not None and not POWER_MIN <= int(power) <= POWER_MAX:
+        raise ValueError("debit hors plage %d-%d" % (POWER_MIN, POWER_MAX))
     settings = _settings(credentials, stove_id)
     path = BASE % stove_id
     for attempt in range(attempts):
         c = _client(settings)
         try:
             realtime = _retr(c, "%s/realtime.txt" % path)
+            if is_noop(realtime, power=power, setpoint=setpoint, mode=mode):
+                return None  # déjà à la valeur demandée : rien à écrire
             cur = _retr(c, "%s/config.txt" % path)
             new = build_config(cur, realtime, stove_id, datetime.datetime.now(),
                                power=power, setpoint=setpoint, mode=mode)

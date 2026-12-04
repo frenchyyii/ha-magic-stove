@@ -3,7 +3,7 @@
 realtime.txt : [3] débit (décimal), [4] consigne (hex), [5] ambiante (hex),
 [6] état (hex), [7] mode (1 auto / 0 manuel), [9] défaut (hex).
 config.txt : [0] MAC = commande en attente, [1] heure (hex), [2] jour,
-[3] débit (décimal 1-3), [4] consigne (hex), [5] mode (1 auto / 0 manuel).
+[3] débit (décimal 1-5), [4] consigne (hex), [5] mode (1 auto / 0 manuel).
 """
 
 STATES = [
@@ -14,7 +14,7 @@ STATES = [
 
 MODES = {0: "Manuel", 1: "Auto"}
 MODE_CODES = {v: k for k, v in MODES.items()}
-POWER_MIN, POWER_MAX = 1, 3
+POWER_MIN, POWER_MAX = 1, 5
 SETPOINT_MIN, SETPOINT_MAX = 5, 35
 
 # Index des champs de config.txt
@@ -86,7 +86,7 @@ def build_config(cur_config, realtime, stove_id, now, power=None,
     mode = cur_mode if mode is None else int(mode)
 
     if not POWER_MIN <= power <= POWER_MAX:
-        raise ValueError("debit hors plage 1-3")
+        raise ValueError("debit hors plage 1-5")
     if mode not in MODES:
         raise ValueError("mode hors plage 0-1")
     setpoint = max(SETPOINT_MIN, min(SETPOINT_MAX, setpoint))
@@ -107,3 +107,22 @@ def build_config(cur_config, realtime, stove_id, now, power=None,
     if len(new) != len(cur_config.strip("\r\n")):
         raise ValueError("longueur config.txt modifiee")
     return new
+
+
+def is_noop(realtime, power=None, setpoint=None, mode=None):
+    """Vrai si la commande ne change rien à l'état réel du poêle.
+
+    Évite par exemple de redemander le débit 5 quand le poêle y est déjà.
+    """
+    d = decode(realtime)
+    if power is not None and int(power) != d["power"]:
+        return False
+    if setpoint is not None:
+        sp = max(SETPOINT_MIN, min(SETPOINT_MAX, int(round(float(setpoint)))))
+        if sp != d["setpoint"]:
+            return False
+    if mode is not None:
+        code = MODE_CODES.get(mode, mode) if isinstance(mode, str) else int(mode)
+        if code != d["mode_code"]:
+            return False
+    return True

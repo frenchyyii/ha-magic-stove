@@ -18,7 +18,7 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
 | Défaut actif | capteur binaire | vrai si un code défaut est présent |
 | Commande en attente | capteur binaire (diagnostic) | vrai tant que le poêle n'a pas pris en compte la dernière commande |
 | Consigne cible | nombre (5–35 °C) | envoie une nouvelle consigne au poêle |
-| Débit cible | nombre (1–3) | envoie un nouveau niveau de débit pellet |
+| Débit cible | nombre (1–5) | envoie un nouveau niveau de débit pellet |
 | Mode | sélection (Auto / Manuel) | change le mode de fonctionnement |
 
 ## ⚠️ Avertissements
@@ -26,9 +26,10 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
 - **Les commandes agissent sur le poêle réel.** Consigne, débit et mode
   réécrivent `config.txt` sur le cloud Brahma ; le poêle les applique en
   quelques secondes à une minute. Restez à proximité lors des premiers essais.
-- **Débit 3 : à éviter tant qu'il n'est pas confirmé.** Les débits 1 et 2 ont
-  été validés ; le débit 3 n'a été écrit qu'une fois et doit encore être
-  confirmé sur votre poêle (risque d'excès de granulés dans le creuset).
+- **Débit : 1 minimum, 5 maximum.** Une valeur hors de cette plage est
+  refusée, et rien n'est envoyé si le poêle est déjà au débit demandé (pas de
+  hausse à 5, pas de baisse à 1). Les écritures de débit 1 et 2 ont été
+  validées ; 3 à 5 n'ont pas encore été essayés depuis l'intégration.
 - Passer en **Auto** peut déclencher un refroidissement si la température
   ambiante dépasse déjà la consigne : c'est le poêle qui décide.
 - **Marche/arrêt : non disponible.** L'application officielle et la
@@ -77,7 +78,7 @@ de la configuration Home Assistant, puis redémarrer.
 | 0 | — | MAC du poêle = commande en attente, `000000000000` sinon |
 | 1 | heure (hex `HH:MM`) | heure de la commande (hex) |
 | 2 | jour | jour de la semaine |
-| 3 | débit (décimal 1–3) | débit demandé (décimal 1–3) |
+| 3 | débit (décimal 1–5) | débit demandé (décimal 1–5) |
 | 4 | consigne (hex, °C) | consigne demandée (hex, °C) |
 | 5 | température ambiante (hex, °C) | mode demandé (1 auto / 0 manuel) |
 | 6 | état (hex : 05 combustion, 09 refroidissement…) | inconnu |
@@ -92,7 +93,7 @@ Le journal et `realtime.txt` arrivent avec un peu de retard.
 
 ## Historique
 
-- **0.4.0** : réglage du débit (1–3) et du mode Auto/Manuel, capteur « Mode
+- **0.4.0** : réglage du débit (1–5, aucune écriture si déjà à la valeur) et du mode Auto/Manuel, capteur « Mode
   actuel », recopie de l'état réel avant chaque commande, nouvel essai
   automatique sur erreur FTP 550.
 - **0.3.0** : télémétrie et consigne.
