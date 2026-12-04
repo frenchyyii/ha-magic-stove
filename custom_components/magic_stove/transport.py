@@ -76,8 +76,8 @@ def send_command(credentials, stove_id, power=None, setpoint=None, mode=None,
 
     Rien n'est écrit si le poêle est déjà à la valeur demandée, et un débit
     hors de 1-5 est refusé avant toute connexion. Les autres valeurs sont
-    recopiées depuis realtime.txt. Le champ 0 reçoit la MAC du poêle (marqueur « commande en attente »). Une erreur FTP 550
-    passagère (fichier en cours de réécriture par le poêle) est réessayée.
+    recopiées depuis realtime.txt. Le champ 0 reçoit la MAC du poêle.
+    Une erreur FTP 550 passagère est réessayée.
     """
     if power is not None and not POWER_MIN <= int(power) <= POWER_MAX:
         raise ValueError("debit hors plage %d-%d" % (POWER_MIN, POWER_MAX))
