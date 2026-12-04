@@ -15,6 +15,7 @@ STATES = [
 MODES = {0: "Manuel", 1: "Auto"}
 MODE_CODES = {v: k for k, v in MODES.items()}
 POWER_MIN, POWER_MAX = 1, 5
+POWER_OPTIONS = [str(p) for p in range(POWER_MIN, POWER_MAX + 1)]
 SETPOINT_MIN, SETPOINT_MAX = 5, 35
 
 # Index des champs de config.txt

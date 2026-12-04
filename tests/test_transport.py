@@ -99,3 +99,18 @@ def test_power_5_from_4_writes(monkeypatch, creds):
     fake = FakeFTP({"realtime.txt": rt4, "config.txt": IDLE_CONFIG})
     run(monkeypatch, creds, fake, power=5)
     assert fake.stored[0].split(";")[3] == "5"
+
+
+def test_send_power_from_select_option(monkeypatch, creds):
+    # le menu déroulant passe l'option texte, convertie en entier
+    fake = FakeFTP({"realtime.txt": REALTIME, "config.txt": IDLE_CONFIG})
+    monkeypatch.setattr(transport, "_client", lambda s: fake)
+    transport.send_power(creds, MAC, int("3"))
+    assert fake.stored[0].split(";")[3] == "3"
+
+
+def test_select_option_5_at_5_writes_nothing(monkeypatch, creds):
+    fake = FakeFTP({"realtime.txt": REALTIME_MAX, "config.txt": IDLE_CONFIG})
+    monkeypatch.setattr(transport, "_client", lambda s: fake)
+    transport.send_power(creds, MAC, int("5"))
+    assert fake.stored == []

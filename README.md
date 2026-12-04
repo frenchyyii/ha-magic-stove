@@ -18,8 +18,8 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
 | Défaut actif | capteur binaire | vrai si un code défaut est présent |
 | Commande en attente | capteur binaire (diagnostic) | vrai tant que le poêle n'a pas pris en compte la dernière commande |
 | Consigne cible | nombre (5–35 °C) | envoie une nouvelle consigne au poêle |
-| Débit cible | nombre (1–5) | envoie un nouveau niveau de débit pellet |
-| Mode | sélection (Auto / Manuel) | change le mode de fonctionnement |
+| Débit cible | menu déroulant (1–5) | envoie un nouveau niveau de débit pellet |
+| Mode | menu déroulant (Auto / Manuel) | change le mode de fonctionnement |
 
 ## ⚠️ Avertissements
 

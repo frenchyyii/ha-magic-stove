@@ -93,6 +93,13 @@ def test_build_power_bounds_1_to_5():
         assert fields(decoder.build_config(IDLE_CONFIG, REALTIME, MAC, NOW, power=p))[3] == str(p)
 
 
+def test_power_options_are_1_to_5():
+    assert decoder.POWER_OPTIONS == ["1", "2", "3", "4", "5"]
+    for opt in decoder.POWER_OPTIONS:
+        new = decoder.build_config(IDLE_CONFIG, REALTIME, MAC, NOW, power=int(opt))
+        assert fields(new)[3] == opt
+
+
 def test_is_noop():
     assert decoder.is_noop(REALTIME_MAX, power=5) is True
     assert decoder.is_noop(REALTIME_MAX, power=4) is False

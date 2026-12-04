@@ -1,17 +1,16 @@
-"""Réglages consigne et débit (écrivent config.txt)."""
+"""Réglage de la consigne (écrit config.txt)."""
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import UnitOfTemperature
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, device_info
-from .transport import send_power, send_setpoint
+from .transport import send_setpoint
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
     data = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([ConsigneNumber(hass, entry, data),
-                        DebitNumber(hass, entry, data)])
+    async_add_entities([ConsigneNumber(hass, entry, data)])
 
 
 class _StoveNumber(CoordinatorEntity, NumberEntity):
@@ -51,14 +50,3 @@ class ConsigneNumber(_StoveNumber):
     _suffix = "consigne_set"
     _sender = staticmethod(send_setpoint)
 
-
-class DebitNumber(_StoveNumber):
-    _attr_name = "Debit cible"
-    _attr_native_min_value = 1
-    _attr_native_max_value = 5
-    _attr_native_step = 1
-    _attr_mode = NumberMode.BOX
-    _attr_icon = "mdi:fire"
-    _key = "power"
-    _suffix = "debit_set"
-    _sender = staticmethod(send_power)
