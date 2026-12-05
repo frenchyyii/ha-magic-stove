@@ -105,6 +105,7 @@ Le journal et `realtime.txt` arrivent avec un peu de retard.
 
 ## Historique
 
+- **0.5.1** : identique à 0.5.0 (version de démonstration de la mise à jour).
 - **0.5.0** : boutons Allumer / Éteindre et capteur « Allumé » ; marche/arrêt et
   bloc de paramètres recopiés depuis `realtime.txt` à chaque commande (un débit
   ne peut plus éteindre ou rallumer le poêle par erreur).
