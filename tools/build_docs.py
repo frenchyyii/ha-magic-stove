@@ -38,6 +38,11 @@ def render(data):
         out.append("| [%s](#%s) | %s |" % (label(e), e["id"], e["titre"]))
     out += ["", "## Erreurs", ""]
     out += ["- %s" % n for n in data["notes_erreurs"]]
+    j = data["journal"]
+    out += ["", "**%s**" % j["titre"], "", j["note"], "",
+            "| Code | Signification | Statut | Remarque |", "|---|---|---|---|"]
+    out += ["| `%s` | %s | %s | %s |" % (v["valeur"], v["signification"], v["statut"], v["note"])
+            for v in j["valeurs"]]
     for e in data["erreurs"]:
         out += ["", '<a id="%s"></a>' % e["id"], "",
                 "### %s · %s" % (label(e), e["titre"]), "", e["description"], ""]

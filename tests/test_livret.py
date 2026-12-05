@@ -120,3 +120,15 @@ def test_panel_files_exist():
     page = (ROOT / "custom_components/magic_stove/livret/index.html").read_text(encoding="utf-8")
     assert "livret_fr.json" in page
     assert livret.PAGE_URL == livret.STATIC_URL + "/index.html"
+
+
+def test_acknowledgement_value_is_documented_only():
+    vals = {v["valeur"]: v for v in DATA["journal"]["valeurs"]}
+    assert vals["37"]["signification"] == "Déverrouillage / acquittement de l'erreur"
+    assert vals["2E"]["statut"] == "déduit" and vals["37"]["statut"] == "déduit"
+    assert vals["01"]["statut"] == "confirmé" and vals["2A"]["statut"] == "confirmé"
+    assert "aucune commande" in vals["37"]["note"]
+    # Aucune commande d'acquittement dans le code de l'intégration
+    pkg = ROOT / "custom_components/magic_stove"
+    for f in pkg.glob("*.py"):
+        assert "37" not in f.read_text(encoding="utf-8").replace("2037", ""), f.name

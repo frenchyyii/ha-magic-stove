@@ -11,6 +11,16 @@
     "Pour interrompre l'erreur, appuyer sur la touche 7 pendant 3 à 5 secondes.",
     "Consulter le tableau d'erreurs / solutions ci-dessous."
   ],
+  "journal": {
+    "titre": "Codes du journal du poêle (log.txt)",
+    "note": "Ces codes ne figurent pas dans le livret : ils ont été relevés dans le journal du poêle (dernier champ de log.txt). Le drapeau marche/arrêt de realtime.txt (champ 8) est confirmé.",
+    "valeurs": [
+      {"valeur": "01", "signification": "Allumage", "statut": "confirmé", "note": "Vu au rallumage du 05/12."},
+      {"valeur": "2A", "signification": "Extinction", "statut": "confirmé", "note": "Vu à l'extinction du 05/12."},
+      {"valeur": "2E", "signification": "Enregistrement d'un défaut", "statut": "déduit", "note": "Observé le 05/12 à 20 h 29 avec le défaut 04."},
+      {"valeur": "37", "signification": "Déverrouillage / acquittement de l'erreur", "statut": "déduit", "note": "Observé le 05/12 à 20 h 52. Information seulement : l'intégration n'envoie jamais cette valeur et ne propose aucune commande ni bouton pour acquitter une erreur. L'acquittement se fait sur le poêle (touche 7 pendant 3 à 5 s)."}
+    ]
+  },
   "erreurs": [
     {
       "id": "err-01",

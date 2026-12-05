@@ -36,6 +36,17 @@ Retranscrit à partir de photos du livret papier. Le livret est bilingue (franç
 - Pour interrompre l'erreur, appuyer sur la touche 7 pendant 3 à 5 secondes.
 - Consulter le tableau d'erreurs / solutions ci-dessous.
 
+**Codes du journal du poêle (log.txt)**
+
+Ces codes ne figurent pas dans le livret : ils ont été relevés dans le journal du poêle (dernier champ de log.txt). Le drapeau marche/arrêt de realtime.txt (champ 8) est confirmé.
+
+| Code | Signification | Statut | Remarque |
+|---|---|---|---|
+| `01` | Allumage | confirmé | Vu au rallumage du 05/12. |
+| `2A` | Extinction | confirmé | Vu à l'extinction du 05/12. |
+| `2E` | Enregistrement d'un défaut | déduit | Observé le 05/12 à 20 h 29 avec le défaut 04. |
+| `37` | Déverrouillage / acquittement de l'erreur | déduit | Observé le 05/12 à 20 h 52. Information seulement : l'intégration n'envoie jamais cette valeur et ne propose aucune commande ni bouton pour acquitter une erreur. L'acquittement se fait sur le poêle (touche 7 pendant 3 à 5 s). |
+
 <a id="err-01"></a>
 
 ### ERR 01 · Dépression insuffisante (pressostat)

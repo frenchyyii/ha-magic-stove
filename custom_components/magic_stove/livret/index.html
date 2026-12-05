@@ -188,11 +188,19 @@
     }
     html += '<div class="notes"><ul>' + data.notes_erreurs.map(function (n) {
       return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+    html += journal();
     html += "<h2>Poêle</h2><div class=\"grid\">" +
       data.erreurs.filter(function (e) { return !isWifi(e); }).map(tile).join("") + "</div>";
     html += "<h2>Écran WiFi BTouch et connexion</h2><div class=\"grid\">" +
       data.erreurs.filter(isWifi).map(tile).join("") + "</div>";
     return html;
+  }
+  function journal() {
+    var j = data.journal;
+    return '<div class="callout">ℹ️ <b>' + esc(j.titre) + '</b> <span class="tag">' + esc(j.note) + "</span>" +
+      j.valeurs.map(function (v) {
+        return '<div><span class="mono"><b>' + esc(v.valeur) + "</b></span> : " + esc(v.signification) +
+          ' <span class="tag">(' + esc(v.statut) + ") " + esc(v.note) + "</span></div>"; }).join("") + "</div>";
   }
   function viewFiche(e) {
     var list = data.erreurs, i = list.indexOf(e), prev = list[i - 1], next = list[i + 1];
@@ -207,6 +215,7 @@
     if (e.texte_incertain) html += '<div class="callout">ℹ️ ' + esc(e.texte_incertain) + "</div>";
     html += '<div class="callout">Sur l\'écran du poêle, l\'erreur s\'affiche « ERR… » et la touche 7 devient rouge. ' +
       "Pour interrompre l'erreur, appuyer sur la touche 7 pendant 3 à 5 secondes.</div>";
+    html += journal();
     html += '<div class="links"><a class="btn" target="_blank" rel="noopener" href="' + DOC + "#" + e.id +
       '">Fiche sur GitHub ↗</a></div></article>';
     html += '<div class="pager">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(label(prev)) + "</a>" : "<span></span>") +

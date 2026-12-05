@@ -100,7 +100,9 @@ de la configuration Home Assistant, puis redémarrer.
 
 `log.txt` : `origine;heure;jour;valeur`, où `valeur` est la nouvelle valeur
 (0x24/0x25/0x26 = débit 1/2/3, 0x15–0x18 ≈ consigne 21–24 °C, 03 = passage
-en auto, 02 = retour en manuel, 01 = allumage, 2A = extinction). L'origine `FFFFFFFFFFFF` correspond à
+en auto, 02 = retour en manuel, 01 = allumage et 2A = extinction (confirmés) ; 2E = enregistrement d'un défaut
+(déduit, vu le 05/12 à 20 h 29 avec le défaut 04) ; 37 = déverrouillage /
+acquittement de l'erreur (déduit, vu le 05/12 à 20 h 52)). L'origine `FFFFFFFFFFFF` correspond à
 l'application ou à la télécommande, la MAC à une écriture de l'intégration.
 Le journal et `realtime.txt` arrivent avec un peu de retard.
 
@@ -123,6 +125,10 @@ valeur brute : `04` → ERR 04. Ce rapprochement est déduit (le défaut 04 du
 05/12 correspond à une perte de flamme, comme ERR 04) ; il reste à confirmer
 pour les codes à deux chiffres (10, 11, 50, 60, 91 à 98).
 
+Le code `37` du journal (`log.txt`) signifie « déverrouillage / acquittement de
+l'erreur » (déduit). Il est documenté à titre d'information seulement : l'intégration
+ne l'envoie jamais et ne propose ni commande ni bouton d'acquittement.
+
 Ces ajouts sont en lecture seule : rien n'est écrit sur le poêle ni sur le FTP.
 
 Les erreurs (ERR 01 à ERR 98, description et solutions), les icônes de l'écran,
@@ -134,7 +140,8 @@ après une modification, régénérer la page avec `python3 tools/build_docs.py`
 
 ## Historique
 
-- **0.6.0** : onglet « Poêle – livret » dans Home Assistant (une fiche par
+- **0.6.0** : codes du journal liés aux erreurs (01, 2A, 2E, 37) documentés,
+  sans commande ; onglet « Poêle – livret » dans Home Assistant (une fiche par
   erreur, icônes, entretien, carte électronique), capteur « Défaut
   explication », explications du livret en attributs, alerte dans Réparations
   quand un défaut est signalé.
