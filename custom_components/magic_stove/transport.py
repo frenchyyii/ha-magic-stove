@@ -4,6 +4,7 @@ import datetime
 import ftplib
 import io
 import json
+import logging
 import re
 import time
 
@@ -13,6 +14,7 @@ HOST = "ftp16.cloud.brahma.it"
 PORT = 21
 BASE = "WebServer/BTouchPellet/0001/%s"
 MAX_SIZE = 4096
+_LOGGER = logging.getLogger(__name__)
 
 
 def _client(settings):
@@ -71,8 +73,8 @@ def _is_transient(exc):
 
 
 def send_command(credentials, stove_id, power=None, setpoint=None, mode=None,
-                 attempts=3, delay=3):
-    """Réécrit config.txt pour changer débit, consigne et/ou mode.
+                 on=None, attempts=3, delay=3):
+    """Réécrit config.txt pour changer débit, consigne, mode et/ou marche.
 
     Rien n'est écrit si le poêle est déjà à la valeur demandée, et un débit
     hors de 1-5 est refusé avant toute connexion. Les autres valeurs sont
@@ -87,13 +89,17 @@ def send_command(credentials, stove_id, power=None, setpoint=None, mode=None,
         c = _client(settings)
         try:
             realtime = _retr(c, "%s/realtime.txt" % path)
-            if is_noop(realtime, power=power, setpoint=setpoint, mode=mode):
+            if is_noop(realtime, power=power, setpoint=setpoint, mode=mode,
+                       on=on):
                 return None  # déjà à la valeur demandée : rien à écrire
             cur = _retr(c, "%s/config.txt" % path)
             new = build_config(cur, realtime, stove_id, datetime.datetime.now(),
-                               power=power, setpoint=setpoint, mode=mode)
+                               power=power, setpoint=setpoint, mode=mode,
+                               on=on)
             c.storbinary("STOR %s/config.txt" % path,
                          io.BytesIO(new.encode("latin1")))
+            _LOGGER.info("Commande envoyée : config.txt champs 3-6 = %s",
+                         ";".join(new.split(";")[3:7]))
             return new
         except ftplib.all_errors as exc:
             if attempt + 1 < attempts and _is_transient(exc):
@@ -114,3 +120,12 @@ def send_power(credentials, stove_id, power):
 
 def send_mode(credentials, stove_id, mode):
     send_command(credentials, stove_id, mode=mode)
+
+
+def send_on_off(credentials, stove_id, on):
+    """Allume (on=True) ou éteint (on=False) : config.txt champ 6 à 1 / 0.
+
+    Rien n'est écrit si realtime.txt champ 8 vaut déjà la valeur demandée.
+    Confirmation attendue dans log.txt : 01 (allumage) ou 2A (extinction).
+    """
+    return send_command(credentials, stove_id, on=bool(on))

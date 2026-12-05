@@ -1,4 +1,4 @@
-"""Capteurs binaires : en marche, défaut actif, commande en attente."""
+"""Capteurs binaires : en marche, allumé, défaut actif, commande en attente."""
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass, BinarySensorEntity,
@@ -11,6 +11,7 @@ from .const import DOMAIN, device_info
 # key, name, device_class, icon, category
 BINARY_SENSORS = [
     ("running", "En marche", BinarySensorDeviceClass.RUNNING, "mdi:fire", None),
+    ("switched_on", "Allume", BinarySensorDeviceClass.POWER, "mdi:power", None),
     ("error_active", "Defaut actif", BinarySensorDeviceClass.PROBLEM, None, None),
     ("command_pending", "Commande en attente", None, "mdi:timer-sand",
      EntityCategory.DIAGNOSTIC),

@@ -120,3 +120,51 @@ def test_build_rejects_out_of_range(kwargs):
 def test_build_rejects_bad_config():
     with pytest.raises(ValueError):
         decoder.build_config("A;B;C", REALTIME, MAC, NOW, power=1)
+
+
+# realtime à l'arrêt : état 00, drapeau marche/arrêt (champ 8) à 0
+REALTIME_OFF = "000000000000;13:1A;5;1;15;17;00;0;0;00;6;" + "0" * 42 + ";" + BLOB + ";"
+# config.txt laissé par une commande d'arrêt : champ 6 à 0
+OFF_CONFIG = IDLE_CONFIG.replace(";16;0;1;", ";16;0;0;", 1)
+
+
+def test_decode_on_flag():
+    assert decoder.decode(REALTIME)["switched_on"] is True
+    assert decoder.decode(REALTIME_OFF)["switched_on"] is False
+
+
+def test_build_on_and_off_set_field_6_only():
+    on = fields(decoder.build_config(OFF_CONFIG, REALTIME_OFF, MAC, NOW, on=True))
+    assert (on[0], on[3], on[4], on[5], on[6]) == (MAC.upper(), "1", "15", "0", "1")
+    off = fields(decoder.build_config(IDLE_CONFIG, REALTIME, MAC, NOW, on=False))
+    assert (off[3], off[4], off[5], off[6]) == ("1", "15", "0", "0")
+    assert off[7:] == fields(IDLE_CONFIG)[7:]
+
+
+def test_other_commands_copy_on_flag_from_realtime():
+    # un 0 resté dans config.txt ne doit pas éteindre le poêle en marche
+    new = fields(decoder.build_config(OFF_CONFIG, REALTIME, MAC, NOW, power=2))
+    assert new[6] == "1"
+    # et une commande à l'arrêt ne doit pas le rallumer
+    new = fields(decoder.build_config(IDLE_CONFIG, REALTIME_OFF, MAC, NOW, power=2))
+    assert new[6] == "0"
+
+
+def test_is_noop_on_off():
+    assert decoder.is_noop(REALTIME, on=True) is True
+    assert decoder.is_noop(REALTIME, on=False) is False
+    assert decoder.is_noop(REALTIME_OFF, on=False) is True
+    assert decoder.is_noop(REALTIME_OFF, on=True) is False
+
+
+def test_log_confirmation_values():
+    assert (decoder.LOG_IGNITION, decoder.LOG_SHUTDOWN) == ("01", "2A")
+
+
+def test_params_block_copied_from_realtime():
+    # config.txt avec un bloc de paramètres périmé : on renvoie celui du poêle
+    stale = IDLE_CONFIG.replace("326490A3", "326030BF")
+    assert stale != IDLE_CONFIG
+    new = fields(decoder.build_config(stale, REALTIME, MAC, NOW, on=False))
+    assert new[7:9] == fields(REALTIME)[11:13]
+    assert len(";".join(new)) == len(stale)

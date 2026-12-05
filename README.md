@@ -15,11 +15,14 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
 | Défaut | capteur | code défaut (0 = aucun) |
 | Code état | capteur (diagnostic) | code brut de l'état |
 | En marche | capteur binaire | vrai dès que le poêle n'est ni à l'arrêt ni prêt |
+| Allumé | capteur binaire | drapeau marche/arrêt du poêle (`realtime.txt` champ 8) |
 | Défaut actif | capteur binaire | vrai si un code défaut est présent |
 | Commande en attente | capteur binaire (diagnostic) | vrai tant que le poêle n'a pas pris en compte la dernière commande |
 | Consigne cible | nombre (5–35 °C) | envoie une nouvelle consigne au poêle |
 | Débit cible | menu déroulant (1–5) | envoie un nouveau niveau de débit pellet |
 | Mode | menu déroulant (Auto / Manuel) | change le mode de fonctionnement |
+| Allumer | bouton | demande l'allumage (`config.txt` champ 6 = 1) |
+| Éteindre | bouton | demande l'extinction (`config.txt` champ 6 = 0) |
 
 ## ⚠️ Avertissements
 
@@ -32,9 +35,17 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
   validées ; 3 à 5 n'ont pas encore été essayés depuis l'intégration.
 - Passer en **Auto** peut déclencher un refroidissement si la température
   ambiante dépasse déjà la consigne : c'est le poêle qui décide.
-- **Marche/arrêt : non disponible.** L'application officielle et la
-  télécommande n'utilisent pas ce canal FTP ; la commande d'allumage /
-  extinction n'est pas identifiée et n'est volontairement pas implémentée.
+- **Marche/arrêt (nouveau en 0.5.0).** Les boutons écrivent `config.txt`
+  champ 6 (1 = allumer, 0 = éteindre). Rien n'est envoyé si le poêle est déjà
+  dans l'état demandé (`realtime.txt` champ 8). **Extinction vérifiée une fois**
+  (05/12, pendant un allumage : `realtime` champ 8 passé à 0 en ~1 min 30).
+  **Allumage par FTP pas encore vérifié** : la valeur 1 est déduite.
+  Confirmation dans `log.txt` : `01` = allumage, `2A` = extinction (vu avec la
+  télécommande ; l'extinction par FTP n'a pas ajouté de ligne au journal).
+- **Bloc de paramètres.** Quand il lit une commande, le poêle applique aussi
+  le long bloc hexadécimal de fin de `config.txt`. Depuis 0.5.0, ce bloc est
+  recopié depuis `realtime.txt` (champs 11 et 12) pour ne jamais renvoyer de
+  paramètres périmés.
 
 ## Installation
 
@@ -64,7 +75,7 @@ de la configuration Home Assistant, puis redémarrer.
 - Commande : réécriture de `config.txt` avec la MAC du poêle dans le champ 0
   (marqueur « commande en attente ») ; le poêle l'applique en général en
   quelques secondes à une minute, puis remet le marqueur à zéro.
-- À chaque commande, débit, consigne et mode sont **recopiés depuis
+- À chaque commande, débit, consigne, mode, marche/arrêt et bloc de paramètres sont **recopiés depuis
   `realtime.txt`** (état réel du poêle) et seule la valeur demandée change :
   `config.txt` peut contenir des valeurs périmées, car l'application et la
   télécommande ne l'écrivent pas.
@@ -81,18 +92,22 @@ de la configuration Home Assistant, puis redémarrer.
 | 3 | débit (décimal 1–5) | débit demandé (décimal 1–5) |
 | 4 | consigne (hex, °C) | consigne demandée (hex, °C) |
 | 5 | température ambiante (hex, °C) | mode demandé (1 auto / 0 manuel) |
-| 6 | état (hex : 05 combustion, 09 refroidissement…) | inconnu |
-| 7 | mode (1 auto / 0 manuel) | — |
+| 6 | état (hex : 05 combustion, 09 refroidissement…) | marche/arrêt demandé (1 / 0) |
+| 7 | mode (1 auto / 0 manuel) | zéros (= realtime 11) |
+| 8 | marche/arrêt (1 / 0) | bloc de paramètres (= realtime 12) |
 | 9 | code défaut (hex) | — |
 
 `log.txt` : `origine;heure;jour;valeur`, où `valeur` est la nouvelle valeur
 (0x24/0x25/0x26 = débit 1/2/3, 0x15–0x18 ≈ consigne 21–24 °C, 03 = passage
-en auto, 02 = retour en manuel). L'origine `FFFFFFFFFFFF` correspond à
+en auto, 02 = retour en manuel, 01 = allumage, 2A = extinction). L'origine `FFFFFFFFFFFF` correspond à
 l'application ou à la télécommande, la MAC à une écriture de l'intégration.
 Le journal et `realtime.txt` arrivent avec un peu de retard.
 
 ## Historique
 
+- **0.5.0** : boutons Allumer / Éteindre et capteur « Allumé » ; marche/arrêt et
+  bloc de paramètres recopiés depuis `realtime.txt` à chaque commande (un débit
+  ne peut plus éteindre ou rallumer le poêle par erreur).
 - **0.4.0** : réglage du débit (1–5, aucune écriture si déjà à la valeur) et du mode Auto/Manuel, capteur « Mode
   actuel », recopie de l'état réel avant chaque commande, nouvel essai
   automatique sur erreur FTP 550.

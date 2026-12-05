@@ -13,7 +13,8 @@ from .decoder import decode
 from .transport import fetch
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT]
+PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT,
+             Platform.BUTTON]
 
 
 async def async_setup_entry(hass, entry):

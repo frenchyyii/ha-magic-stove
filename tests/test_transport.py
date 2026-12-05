@@ -20,7 +20,9 @@ for name in ("decoder", "transport"):
     spec.loader.exec_module(mod)
 transport = sys.modules["ms_pkg.transport"]
 
-from test_decoder import IDLE_CONFIG, MAC, REALTIME, REALTIME_MAX  # noqa: E402
+from test_decoder import (  # noqa: E402
+    IDLE_CONFIG, MAC, OFF_CONFIG, REALTIME, REALTIME_MAX, REALTIME_OFF,
+)
 
 
 class FakeFTP:
@@ -113,4 +115,26 @@ def test_select_option_5_at_5_writes_nothing(monkeypatch, creds):
     fake = FakeFTP({"realtime.txt": REALTIME_MAX, "config.txt": IDLE_CONFIG})
     monkeypatch.setattr(transport, "_client", lambda s: fake)
     transport.send_power(creds, MAC, int("5"))
+    assert fake.stored == []
+
+
+def test_send_on_writes_field_6(monkeypatch, creds):
+    fake = FakeFTP({"realtime.txt": REALTIME_OFF, "config.txt": OFF_CONFIG})
+    monkeypatch.setattr(transport, "_client", lambda s: fake)
+    transport.send_on_off(creds, MAC, True)
+    assert len(fake.stored) == 1
+    assert fake.stored[0].split(";")[3:7] == ["1", "15", "0", "1"]
+
+
+def test_send_off_writes_field_6(monkeypatch, creds):
+    fake = FakeFTP({"realtime.txt": REALTIME, "config.txt": IDLE_CONFIG})
+    monkeypatch.setattr(transport, "_client", lambda s: fake)
+    transport.send_on_off(creds, MAC, False)
+    assert fake.stored[0].split(";")[6] == "0"
+
+
+def test_no_write_when_already_on(monkeypatch, creds):
+    fake = FakeFTP({"realtime.txt": REALTIME, "config.txt": IDLE_CONFIG})
+    monkeypatch.setattr(transport, "_client", lambda s: fake)
+    assert transport.send_on_off(creds, MAC, True) is None
     assert fake.stored == []
