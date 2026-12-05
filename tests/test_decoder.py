@@ -168,3 +168,10 @@ def test_params_block_copied_from_realtime():
     new = fields(decoder.build_config(stale, REALTIME, MAC, NOW, on=False))
     assert new[7:9] == fields(REALTIME)[11:13]
     assert len(";".join(new)) == len(stale)
+
+
+def test_decode_keeps_raw_error_code():
+    d = decoder.decode(REALTIME.replace(";1;00;6;", ";1;04;6;"))
+    assert d["error_raw"] == "04"
+    assert d["error_code"] == 4
+    assert d["error_active"] is True

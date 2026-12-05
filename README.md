@@ -12,7 +12,8 @@ Intégration Home Assistant pour les poêles à granulés équipés de la carte
 | Débit pellet | capteur | niveau de puissance |
 | État | capteur | Arrêt, Prêt, Allumage, Combustion, Refroidissement… |
 | Mode actuel | capteur | Auto ou Manuel, lu sur le poêle |
-| Défaut | capteur | code défaut (0 = aucun) |
+| Défaut | capteur | code défaut (0 = aucun) ; attributs : code du livret, titre, description, solutions, fiche, lien |
+| Défaut explication | capteur | « ERR 04 · Perte de flamme… » ou « Aucun défaut », mêmes attributs |
 | Code état | capteur (diagnostic) | code brut de l'état |
 | En marche | capteur binaire | vrai dès que le poêle n'est ni à l'arrêt ni prêt |
 | Allumé | capteur binaire | drapeau marche/arrêt du poêle (`realtime.txt` champ 8) |
@@ -105,6 +106,25 @@ Le journal et `realtime.txt` arrivent avec un peu de retard.
 
 ## Livret du poêle
 
+**Dans Home Assistant (0.6.0)** : un onglet **Poêle – livret** apparaît dans la
+barre latérale. Il présente toutes les erreurs (une fiche par erreur, avec
+description et solutions), les icônes de l'écran, l'entretien annuel et les
+schémas de branchement de la carte. Quand Home Assistant est ouvert, l'onglet
+affiche l'état et le défaut en cours du poêle et met en avant la fiche
+concernée.
+
+Quand le poêle signale un défaut, une alerte apparaît aussi dans
+*Paramètres → Réparations* avec l'explication, les solutions et un lien vers
+la fiche. Elle disparaît d'elle-même quand le défaut n'est plus signalé.
+Le capteur « État » porte en attribut l'icône du livret correspondante.
+
+Le code défaut de `realtime.txt` (champ 9) est rapproché de l'écran par sa
+valeur brute : `04` → ERR 04. Ce rapprochement est déduit (le défaut 04 du
+05/12 correspond à une perte de flamme, comme ERR 04) ; il reste à confirmer
+pour les codes à deux chiffres (10, 11, 50, 60, 91 à 98).
+
+Ces ajouts sont en lecture seule : rien n'est écrit sur le poêle ni sur le FTP.
+
 Les erreurs (ERR 01 à ERR 98, description et solutions), les icônes de l'écran,
 l'entretien annuel et les schémas de branchement de la carte, retranscrits du
 livret d'instructions, sont dans [`docs/LIVRET.md`](docs/LIVRET.md).
@@ -114,6 +134,10 @@ après une modification, régénérer la page avec `python3 tools/build_docs.py`
 
 ## Historique
 
+- **0.6.0** : onglet « Poêle – livret » dans Home Assistant (une fiche par
+  erreur, icônes, entretien, carte électronique), capteur « Défaut
+  explication », explications du livret en attributs, alerte dans Réparations
+  quand un défaut est signalé.
 - **0.5.2** : données du livret (erreurs, icônes, entretien, branchements) et
   leur documentation ; aucun changement de comportement.
 - **0.5.1** : identique à 0.5.0 (version de démonstration de la mise à jour).
@@ -130,4 +154,8 @@ après une modification, régénérer la page avec `python3 tools/build_docs.py`
 ```bash
 pip install pytest
 pytest tests
+
+# Chargement dans un vrai Home Assistant (onglet, capteurs, alerte)
+pip install pytest-homeassistant-custom-component home-assistant-frontend
+pytest tests/ha -p pytest_homeassistant_custom_component -o asyncio_mode=auto -o pythonpath=.
 ```

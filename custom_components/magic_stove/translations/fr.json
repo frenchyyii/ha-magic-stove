@@ -17,5 +17,11 @@
     "abort": {
       "already_configured": "Poêle déjà configuré"
     }
+  },
+  "issues": {
+    "stove_error": {
+      "title": "{stove} : {code} · {titre}",
+      "description": "{description}\n\n**Solutions (livret du poêle)**\n{solutions}\n\n[Ouvrir la fiche dans le livret]({fiche})\n\nL'alerte disparaît d'elle-même quand le poêle ne signale plus de défaut. Sur le poêle, l'erreur s'acquitte en appuyant 3 à 5 s sur la touche 7."
+    }
   }
 }

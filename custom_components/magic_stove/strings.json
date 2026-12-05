@@ -17,5 +17,11 @@
     "abort": {
       "already_configured": "Stove already configured"
     }
+  },
+  "issues": {
+    "stove_error": {
+      "title": "{stove}: {code} · {titre}",
+      "description": "{description}\n\n**Solutions (stove booklet, French)**\n{solutions}\n\n[Open the booklet page]({fiche})\n\nThis alert clears itself once the stove no longer reports a fault. On the stove, the error is acknowledged by holding key 7 for 3 to 5 s."
+    }
   }
 }

@@ -53,6 +53,7 @@ def decode(raw, config_raw=None, stove_id=None):
         "setpoint": parse(4, 16, "setpoint"),
         "ambient": parse(5, 16, "ambient"),
         "error_code": error,
+        "error_raw": f[9].strip(),
         "mode_code": mode_code,
         "mode": MODES.get(mode_code, "Inconnu (%d)" % mode_code),
         "running": state not in (0, 1),

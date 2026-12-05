@@ -7,6 +7,7 @@ from homeassistant.const import EntityCategory, UnitOfTemperature
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, device_info
+from . import livret
 
 # key, name, unit, device_class, state_class, icon, category
 SENSORS = [
@@ -18,6 +19,7 @@ SENSORS = [
     ("state", "Etat", None, None, None, "mdi:stove", None),
     ("mode", "Mode actuel", None, None, None, "mdi:thermostat-auto", None),
     ("error_code", "Defaut", None, None, None, "mdi:alert-circle", None),
+    ("error_text", "Defaut explication", None, None, None, "mdi:book-alert", None),
     ("state_code", "Code etat", None, None, None, "mdi:numeric",
      EntityCategory.DIAGNOSTIC),
 ]
@@ -47,4 +49,23 @@ class StoveSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def native_value(self):
-        return (self.coordinator.data or {}).get(self.key)
+        data = self.coordinator.data or {}
+        if self.key == "error_text":
+            return livret.error_summary(data.get("error_raw")) if data else None
+        return data.get(self.key)
+
+    @property
+    def extra_state_attributes(self):
+        """Explications du livret : défaut (fiche, solutions) et icône de l'état."""
+        data = self.coordinator.data or {}
+        if not data:
+            return None
+        if self.key in ("error_code", "error_text"):
+            return livret.error_info(data.get("error_raw"))
+        if self.key == "state":
+            icon = livret.state_icon(data.get("state"))
+            if icon:
+                return {"icone_livret": icon["nom"] or icon["symbole"],
+                        "signification": icon["description"],
+                        "fiche": livret.PAGE_URL + "#icones"}
+        return None

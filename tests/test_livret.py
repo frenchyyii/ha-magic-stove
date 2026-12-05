@@ -63,3 +63,60 @@ def test_no_phone_number_published():
 def test_docs_are_up_to_date():
     doc = (ROOT / "docs/LIVRET.md").read_text(encoding="utf-8")
     assert doc == build_docs.render(DATA), "lancer python3 tools/build_docs.py"
+
+
+# --- Module livret.py (utilisé par les capteurs et l'alerte de réparation) ---
+
+spec_l = importlib.util.spec_from_file_location(
+    "livret", ROOT / "custom_components/magic_stove/livret.py")
+livret = importlib.util.module_from_spec(spec_l)
+spec_l.loader.exec_module(livret)
+
+
+def test_error_info_err04():
+    info = livret.error_info("04")
+    assert info["code_livret"] == "ERR 04"
+    assert info["titre"].startswith("Perte de flamme")
+    assert info["solutions"][0].startswith("Vérifier s'il y a des granulés")
+    assert info["fiche"] == "/magic_stove_livret/index.html#err-04"
+    assert info["lien"].endswith("docs/LIVRET.md#err-04")
+
+
+def test_error_info_shared_and_short_codes():
+    assert livret.error_info("50")["fiche"].endswith("#err-05")
+    assert livret.error_info("4")["code_livret"] == "ERR 04"
+    assert livret.error_info(" 98 ")["code_livret"] == "ERR 98"
+
+
+def test_error_info_none_and_unknown():
+    assert livret.error_info("00")["code_livret"] is None
+    assert livret.error_info(None)["code_livret"] is None
+    unknown = livret.error_info("2C")
+    assert unknown["code_livret"] == "ERR 2C"
+    assert unknown["titre"] == "Code inconnu du livret"
+    assert unknown["solutions"]
+
+
+def test_error_summary_is_short():
+    assert livret.error_summary("00") == "Aucun défaut"
+    assert livret.error_summary("04") == "ERR 04 · Perte de flamme (fumées trop froides)"
+    for err in DATA["erreurs"]:
+        assert len(livret.error_summary(err["codes"][0])) < 255
+
+
+def test_state_icons_match_decoder_states():
+    spec_d = importlib.util.spec_from_file_location(
+        "decoder", ROOT / "custom_components/magic_stove/decoder.py")
+    decoder = importlib.util.module_from_spec(spec_d)
+    spec_d.loader.exec_module(decoder)
+    for icon in DATA["icones"]:
+        if icon["etat"]:
+            assert icon["etat"] in decoder.STATES
+    assert livret.state_icon("Combustion")["nom"] == "FLAME ON"
+    assert livret.state_icon("Arret") is None
+
+
+def test_panel_files_exist():
+    page = (ROOT / "custom_components/magic_stove/livret/index.html").read_text(encoding="utf-8")
+    assert "livret_fr.json" in page
+    assert livret.PAGE_URL == livret.STATIC_URL + "/index.html"

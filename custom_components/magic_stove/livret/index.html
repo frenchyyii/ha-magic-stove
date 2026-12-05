@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poêle – livret</title>
+<style>
+  :root {
+    --bg: #f6f3ef; --card: #ffffff; --ink: #2a2522; --muted: #6f655e;
+    --line: #e7e0d8; --accent: #c2410c; --accent-soft: #fdebdc;
+    --wifi: #1d4ed8; --wifi-soft: #e0e9fd; --ok: #15803d; --ok-soft: #dcf2e3;
+    --warn: #b45309; --warn-soft: #fdf1d8; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 14px rgba(0,0,0,.05);
+  }
+  :root[data-theme="dark"] {
+    --bg: #171412; --card: #221e1b; --ink: #f1ebe5; --muted: #a99d93;
+    --line: #362f2a; --accent: #fb923c; --accent-soft: #3b2417;
+    --wifi: #93b4fd; --wifi-soft: #1c2742; --ok: #4ade80; --ok-soft: #173322;
+    --warn: #fbbf24; --warn-soft: #3a2c10; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 14px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .live { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; background: var(--card); border: 1px solid var(--line);
+    color: var(--ink); text-decoration: none; }
+  .pill.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .pill.bad { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+  nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; overflow-x: auto; }
+  nav a { padding: 10px 14px; color: var(--muted); text-decoration: none; font-weight: 600;
+    border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav a.on { color: var(--accent); border-color: var(--accent); }
+  h2 { font-size: 17px; margin: 26px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  .muted { color: var(--muted); }
+  .banner { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 12px;
+    background: var(--accent-soft); color: var(--ink); margin-bottom: 18px; text-decoration: none; }
+  .banner b { color: var(--accent); }
+  .banner .go { margin-left: auto; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .notes { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+    color: var(--muted); font-size: 14px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .tile { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: inherit; text-decoration: none; transition: transform .12s, border-color .12s; }
+  .tile:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .tile.active { border: 2px solid var(--accent); }
+  .code { font: 700 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .03em;
+    padding: 4px 8px; border-radius: 6px; align-self: flex-start; background: var(--accent-soft); color: var(--accent); }
+  .wifi .code { background: var(--wifi-soft); color: var(--wifi); }
+  .tile .t { font-weight: 650; }
+  .tile .d { color: var(--muted); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden; }
+  .fiche { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    box-shadow: var(--shadow); }
+  .fiche .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fiche .code { font-size: 16px; padding: 6px 10px; }
+  .fiche h2 { margin: 0; font-size: 22px; }
+  .fiche p.desc { font-size: 16px; margin: 16px 0 6px; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 8px 0 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 48px; margin: 6px 0;
+    background: var(--bg); border-radius: 10px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 12px; top: 9px; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+    display: grid; place-items: center; }
+  .callout { margin-top: 16px; padding: 10px 14px; border-radius: 10px; background: var(--warn-soft);
+    color: var(--ink); font-size: 14px; }
+  .callout.now { background: var(--accent-soft); }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; background: var(--card); }
+  .btn:hover { border-color: var(--accent); }
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+  .back { display: inline-block; margin-bottom: 12px; color: var(--muted); text-decoration: none; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--bg); }
+  tr:last-child td { border-bottom: 0; }
+  tr.active td { background: var(--accent-soft); }
+  td.sym { font-size: 20px; text-align: center; width: 48px; }
+  td.mono, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .tag { font-size: 12px; color: var(--muted); }
+  ul.list { padding-left: 20px; }
+  ul.list li { margin: 4px 0; }
+  .src { margin-top: 30px; font-size: 12px; color: var(--muted); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+  .seg a { padding: 6px 12px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .seg a.on { background: var(--accent); color: #fff; }
+  @media (max-width: 600px) { .fiche { padding: 16px; } .live { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🔥 Livret du poêle</h1>
+      <div class="sub" id="source"></div>
+    </div>
+    <div class="live" id="live"></div>
+  </header>
+  <nav id="nav">
+    <a href="#erreurs" data-v="erreurs">Erreurs</a>
+    <a href="#icones" data-v="icones">Icônes de l'écran</a>
+    <a href="#entretien" data-v="entretien">Entretien</a>
+    <a href="#carte" data-v="carte">Carte électronique</a>
+  </nav>
+  <main id="main"><p class="muted">Chargement…</p></main>
+  <div class="src" id="foot"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var DOC = "https://github.com/frenchyyii/ha-magic-stove/blob/main/docs/LIVRET.md";
+  var SYM = { "ventilateur": "❋", "éclair": "⚡", "flamme": "🔥", "horloge": "🕒", "brosse": "🧹",
+    "thermomètre": "🌡️", "clé": "🔧", "sablier": "⏳", "croix": "✕", "ondes WiFi": "📶",
+    "maison": "🏠", "coche": "✓" };
+  var data = null, live = { code: null, etat: null };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function label(e) { return "ERR " + e.codes.join(" · "); }
+  function isWifi(e) { return parseInt(e.codes[0], 10) >= 90; }
+  function errorFor(code) {
+    if (!code) return null;
+    var c = String(code).replace(/^ERR\s*/i, "");
+    return data.erreurs.filter(function (e) { return e.codes.indexOf(c) >= 0; })[0] || null;
+  }
+
+  // État en direct, lu dans Home Assistant quand la page est ouverte dans son onglet.
+  function readHass() {
+    try {
+      var root = window.parent && window.parent !== window &&
+        window.parent.document.querySelector("home-assistant");
+      var hass = root && root.hass;
+      if (!hass) return false;
+      if (hass.themes && typeof hass.themes.darkMode === "boolean") {
+        document.documentElement.dataset.theme = hass.themes.darkMode ? "dark" : "light";
+      }
+      var code = null, etat = null, found = false;
+      Object.keys(hass.states).forEach(function (id) {
+        var s = hass.states[id], a = s.attributes || {};
+        if (id.indexOf("sensor.") !== 0) return;
+        if ("code_livret" in a && "solutions" in a) { found = true; code = a.code_livret; }
+        if (/_etat$/.test(id) && a.signification) etat = { nom: s.state, sig: a.signification };
+        else if (/_etat$/.test(id) && !etat && s.state && s.state !== "unavailable") etat = { nom: s.state };
+      });
+      if (!found) return false;
+      var changed = code !== live.code || JSON.stringify(etat) !== JSON.stringify(live.etat);
+      live = { code: code, etat: etat };
+      return changed;
+    } catch (e) { return false; }
+  }
+  function renderLive() {
+    var el = document.getElementById("live"), html = "";
+    if (live.etat) html += '<span class="pill">' + esc(live.etat.nom) + "</span>";
+    if (live.code) {
+      var e = errorFor(live.code);
+      html += '<a class="pill bad" href="#' + (e ? e.id : "erreurs") + '">⚠ ' + esc(live.code) + "</a>";
+    } else if (live.etat) {
+      html += '<span class="pill ok">Aucun défaut</span>';
+    }
+    el.innerHTML = html;
+  }
+
+  function tile(e) {
+    var on = live.code && e.codes.indexOf(live.code.replace(/^ERR\s*/, "")) >= 0;
+    return '<a class="tile' + (isWifi(e) ? " wifi" : "") + (on ? " active" : "") + '" href="#' + e.id + '">' +
+      '<span class="code">' + esc(label(e)) + "</span>" +
+      '<span class="t">' + esc(e.titre) + "</span>" +
+      '<span class="d">' + esc(e.description) + "</span></a>";
+  }
+  function viewErrors() {
+    var html = "";
+    var cur = errorFor(live.code);
+    if (live.code) {
+      html += '<a class="banner" href="#' + (cur ? cur.id : "erreurs") + '"><span>⚠️</span><span>Le poêle signale <b>' +
+        esc(live.code) + "</b>" + (cur ? " · " + esc(cur.titre) : " (code absent du livret)") +
+        '</span><span class="go">Voir la fiche →</span></a>';
+    }
+    html += '<div class="notes"><ul>' + data.notes_erreurs.map(function (n) {
+      return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+    html += "<h2>Poêle</h2><div class=\"grid\">" +
+      data.erreurs.filter(function (e) { return !isWifi(e); }).map(tile).join("") + "</div>";
+    html += "<h2>Écran WiFi BTouch et connexion</h2><div class=\"grid\">" +
+      data.erreurs.filter(isWifi).map(tile).join("") + "</div>";
+    return html;
+  }
+  function viewFiche(e) {
+    var list = data.erreurs, i = list.indexOf(e), prev = list[i - 1], next = list[i + 1];
+    var on = live.code && e.codes.indexOf(live.code.replace(/^ERR\s*/, "")) >= 0;
+    var html = '<a class="back" href="#erreurs">← Toutes les erreurs</a><article class="fiche' +
+      (isWifi(e) ? " wifi" : "") + '"><div class="head"><span class="code">' + esc(label(e)) +
+      "</span><h2>" + esc(e.titre) + "</h2></div>";
+    if (on) html += '<div class="callout now">⚠️ C\'est l\'erreur signalée en ce moment par le poêle.</div>';
+    html += '<p class="desc">' + esc(e.description) + "</p>";
+    html += "<h2>Solutions</h2><ol class=\"steps\">" + e.solutions.map(function (s) {
+      return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
+    if (e.texte_incertain) html += '<div class="callout">ℹ️ ' + esc(e.texte_incertain) + "</div>";
+    html += '<div class="callout">Sur l\'écran du poêle, l\'erreur s\'affiche « ERR… » et la touche 7 devient rouge. ' +
+      "Pour interrompre l'erreur, appuyer sur la touche 7 pendant 3 à 5 secondes.</div>";
+    html += '<div class="links"><a class="btn" target="_blank" rel="noopener" href="' + DOC + "#" + e.id +
+      '">Fiche sur GitHub ↗</a></div></article>';
+    html += '<div class="pager">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(label(prev)) + "</a>" : "<span></span>") +
+      (next ? '<a class="btn" href="#' + next.id + '">' + esc(label(next)) + " →</a>" : "") + "</div>";
+    return html;
+  }
+  function viewIcons() {
+    var etat = live.etat && live.etat.nom;
+    return "<h2>Icônes de l'écran</h2><table><thead><tr><th></th><th>Icône</th><th>Signification</th><th>État dans Home Assistant</th></tr></thead><tbody>" +
+      data.icones.map(function (i) {
+        var on = etat && i.etat && etat === i.etat;
+        return "<tr" + (on ? ' class="active"' : "") + '><td class="sym">' + esc(SYM[i.symbole] || "") +
+          "</td><td><b>" + esc(i.nom || "—") + '</b><div class="tag">' + esc(i.symbole || "") + "</div></td><td>" +
+          esc(i.description) + (i.note ? '<div class="tag">' + esc(i.note) + "</div>" : "") +
+          "</td><td>" + esc(i.etat || "—") + (on ? " ← maintenant" : "") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+  function viewMaintenance() {
+    var m = data.entretien;
+    return "<h2>" + esc(m.titre) + "</h2><p>" + esc(m.texte) + '</p><ul class="list">' +
+      m.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+      m.avertissements.map(function (a) { return '<div class="callout">⚠️ ' + esc(a) + "</div>"; }).join("");
+  }
+  function viewBoard(which) {
+    var c = data.cartes.filter(function (x) { return x.id === which; })[0] || data.cartes[1];
+    var html = '<div class="seg">' + data.cartes.map(function (x) {
+      return '<a href="#carte/' + x.id + '" class="' + (x.id === c.id ? "on" : "") + '">' +
+        (x.id === "carte-wifi" ? "Carte des poêles WiFi" : "Carte standard") + "</a>"; }).join("") + "</div>";
+    html += "<h2>" + esc(c.titre) + "</h2>";
+    if (c.modele) html += '<p class="muted">Modèle : ' + esc(c.modele) + "</p>";
+    html += '<div class="callout">ℹ️ ' + esc(c.note) + "</div><br>";
+    if (c.id === "carte-wifi") {
+      html += "<table><thead><tr><th>Connecteur</th><th>Broches</th><th>Connexion / composant</th><th>Libellé du livret</th></tr></thead><tbody>" +
+        c.broches.map(function (b) {
+          return '<tr><td class="mono"><b>' + esc(b.connecteur) + '</b> <span class="tag">' + esc(b.type) +
+            '</span></td><td class="mono">' + esc(b.broches || "—") + "</td><td>" + esc(b.composant) +
+            '</td><td class="tag">' + esc(b.libelle_livret) + "</td></tr>"; }).join("") + "</tbody></table>";
+    } else {
+      html += "<table><thead><tr><th>Connecteur</th><th>Type</th><th>Sigle</th><th>Connexion / composant</th></tr></thead><tbody>" +
+        c.broches.map(function (b) {
+          return '<tr><td class="mono"><b>' + esc(b.connecteur || "—") + "</b></td><td>" + esc(b.type || "—") +
+            '</td><td class="mono">' + esc(b.sigle) + "</td><td>" + esc(b.composant) + "</td></tr>"; }).join("") +
+        "</tbody></table>";
+    }
+    return html;
+  }
+
+  function route() {
+    if (!data) return;
+    var h = decodeURIComponent(location.hash.replace(/^#/, "")) || "erreurs";
+    var tab = h.indexOf("err-") === 0 ? "erreurs" : h.split("/")[0];
+    var main = document.getElementById("main"), html;
+    var e = data.erreurs.filter(function (x) { return x.id === h; })[0];
+    if (e) html = viewFiche(e);
+    else if (tab === "icones") html = viewIcons();
+    else if (tab === "entretien") html = viewMaintenance();
+    else if (tab === "carte") html = viewBoard(h.split("/")[1]);
+    else { tab = "erreurs"; html = viewErrors(); }
+    main.innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll("nav a"), function (a) {
+      a.classList.toggle("on", a.getAttribute("data-v") === tab);
+    });
+    renderLive();
+  }
+
+  if (!document.documentElement.dataset.theme && window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.dataset.theme = "dark";
+  }
+  window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+  fetch("livret_fr.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    document.getElementById("source").textContent = d.source.titre + " · édition du " + d.source.edition;
+    document.getElementById("foot").textContent = d.source.note;
+    readHass();
+    route();
+    setInterval(function () { if (readHass()) route(); }, 5000);
+  }).catch(function () {
+    document.getElementById("main").innerHTML = '<p class="muted">Impossible de lire livret_fr.json.</p>';
+  });
+})();
+</script>
+</body>
+</html>
