@@ -13,8 +13,32 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities([ConsigneNumber(hass, entry, data)])
 
 
-class ConsigneNumber(CoordinatorEntity, NumberEntity):
+class _StoveNumber(CoordinatorEntity, NumberEntity):
     _attr_has_entity_name = True
+    _key = None
+    _suffix = None
+    _sender = None
+
+    def __init__(self, hass, entry, data):
+        super().__init__(data["coordinator"])
+        self._hass = hass
+        self._sid = data["stove_id"]
+        self._cred = data["credentials"]
+        self._attr_unique_id = "%s_%s" % (self._sid, self._suffix)
+        self._attr_device_info = device_info(self._sid, entry.title)
+
+    @property
+    def native_value(self):
+        return (self.coordinator.data or {}).get(self._key)
+
+    async def async_set_native_value(self, value):
+        await self._hass.async_add_executor_job(
+            type(self)._sender, self._cred, self._sid, value
+        )
+        await self.coordinator.async_request_refresh()
+
+
+class ConsigneNumber(_StoveNumber):
     _attr_name = "Consigne cible"
     _attr_native_min_value = 5
     _attr_native_max_value = 35
@@ -22,21 +46,7 @@ class ConsigneNumber(CoordinatorEntity, NumberEntity):
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_mode = NumberMode.SLIDER
     _attr_icon = "mdi:thermometer"
+    _key = "setpoint"
+    _suffix = "consigne_set"
+    _sender = staticmethod(send_setpoint)
 
-    def __init__(self, hass, entry, data):
-        super().__init__(data["coordinator"])
-        self._hass = hass
-        self._sid = data["stove_id"]
-        self._cred = data["credentials"]
-        self._attr_unique_id = "%s_consigne_set" % self._sid
-        self._attr_device_info = device_info(self._sid, entry.title)
-
-    @property
-    def native_value(self):
-        return (self.coordinator.data or {}).get("setpoint")
-
-    async def async_set_native_value(self, value):
-        await self._hass.async_add_executor_job(
-            send_setpoint, self._cred, self._sid, value
-        )
-        await self.coordinator.async_request_refresh()

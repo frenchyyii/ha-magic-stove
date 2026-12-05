@@ -3,10 +3,10 @@
   "name": "Magic Stove – Brahma",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/VOTRE_COMPTE/magic-stove",
+  "documentation": "https://github.com/frenchyyii/ha-magic-stove",
   "integration_type": "device",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/VOTRE_COMPTE/magic-stove/issues",
+  "issue_tracker": "https://github.com/frenchyyii/ha-magic-stove/issues",
   "requirements": [],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

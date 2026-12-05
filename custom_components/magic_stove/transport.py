@@ -5,6 +5,9 @@ import ftplib
 import io
 import json
 import re
+import time
+
+from .decoder import POWER_MAX, POWER_MIN, build_config, is_noop
 
 HOST = "ftp16.cloud.brahma.it"
 PORT = 21
@@ -60,39 +63,54 @@ def fetch(credentials, stove_id):
         c.close()
 
 
-def send_fields(credentials, stove_id, changes):
-    """Réécrit config.txt en changeant les champs {index: valeur}.
+def _is_transient(exc):
+    """550 passager pendant que le poêle réécrit config.txt, ou erreur 4xx."""
+    if isinstance(exc, ftplib.error_temp):
+        return True
+    return isinstance(exc, ftplib.error_perm) and str(exc).startswith("550")
 
-    Le champ 0 reçoit la MAC du poêle (marqueur « commande en attente »),
-    les champs 1-2 l'heure et le jour. Le poêle applique en ~1 min.
+
+def send_command(credentials, stove_id, power=None, setpoint=None, mode=None,
+                 attempts=3, delay=3):
+    """Réécrit config.txt pour changer débit, consigne et/ou mode.
+
+    Rien n'est écrit si le poêle est déjà à la valeur demandée, et un débit
+    hors de 1-5 est refusé avant toute connexion. Les autres valeurs sont
+    recopiées depuis realtime.txt. Le champ 0 reçoit la MAC du poêle.
+    Une erreur FTP 550 passagère est réessayée.
     """
+    if power is not None and not POWER_MIN <= int(power) <= POWER_MAX:
+        raise ValueError("debit hors plage %d-%d" % (POWER_MIN, POWER_MAX))
     settings = _settings(credentials, stove_id)
-    c = _client(settings)
-    try:
-        path = "%s/config.txt" % (BASE % stove_id)
-        cur = _retr(c, path)
-        fields = cur.split(";")
-        if len(fields) < 9:
-            raise ValueError("config.txt structure inattendue")
-        now = datetime.datetime.now()
-        fields[0] = stove_id.upper()
-        fields[1] = "%02X:%02X" % (now.hour, now.minute)
-        fields[2] = str(now.weekday())
-        for idx, val in changes.items():
-            if len(val) != len(fields[idx]):
-                raise ValueError("longueur du champ %d modifiee" % idx)
-            fields[idx] = val
-        new = ";".join(fields)
-        if len(new) != len(cur):
-            raise ValueError("longueur config.txt modifiee")
-        c.storbinary("STOR %s" % path, io.BytesIO(new.encode("latin1")))
-    except ftplib.all_errors as exc:
-        raise ValueError("FTP command failed: %s" % exc) from exc
-    finally:
-        c.close()
+    path = BASE % stove_id
+    for attempt in range(attempts):
+        c = _client(settings)
+        try:
+            realtime = _retr(c, "%s/realtime.txt" % path)
+            if is_noop(realtime, power=power, setpoint=setpoint, mode=mode):
+                return None  # déjà à la valeur demandée : rien à écrire
+            cur = _retr(c, "%s/config.txt" % path)
+            new = build_config(cur, realtime, stove_id, datetime.datetime.now(),
+                               power=power, setpoint=setpoint, mode=mode)
+            c.storbinary("STOR %s/config.txt" % path,
+                         io.BytesIO(new.encode("latin1")))
+            return new
+        except ftplib.all_errors as exc:
+            if attempt + 1 < attempts and _is_transient(exc):
+                time.sleep(delay)
+                continue
+            raise ValueError("FTP command failed: %s" % type(exc).__name__) from exc
+        finally:
+            c.close()
 
 
 def send_setpoint(credentials, stove_id, temp):
-    temp = max(5, min(35, int(round(float(temp)))))
-    send_fields(credentials, stove_id, {4: "%02X" % temp})
-    return temp
+    send_command(credentials, stove_id, setpoint=temp)
+
+
+def send_power(credentials, stove_id, power):
+    send_command(credentials, stove_id, power=int(power))
+
+
+def send_mode(credentials, stove_id, mode):
+    send_command(credentials, stove_id, mode=mode)
