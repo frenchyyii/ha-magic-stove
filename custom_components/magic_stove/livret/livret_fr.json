@@ -1,0 +1,291 @@
+{
+  "source": {
+    "titre": "Livret d'instructions Brahma Eco Base Pellet 1035 (Bestove)",
+    "edition": "17/07/17",
+    "pages": "42 à 46 (sections 16.3, 17, 18 et 19)",
+    "langue": "fr",
+    "note": "Retranscrit à partir de photos du livret papier. Le livret est bilingue (français / italien) ; le tableau de branchement de la carte WiFi (section 19) n'existe qu'en italien et a été traduit, le libellé d'origine est conservé dans « libelle_livret ». Les titres courts des erreurs (« titre ») ont été ajoutés pour l'affichage ; la description et les solutions sont celles du livret."
+  },
+  "notes_erreurs": [
+    "À chaque fois que le poêle signale une erreur, l'écran affiche ERR.... et la touche 7 devient rouge.",
+    "Pour interrompre l'erreur, appuyer sur la touche 7 pendant 3 à 5 secondes.",
+    "Consulter le tableau d'erreurs / solutions ci-dessous."
+  ],
+  "erreurs": [
+    {
+      "id": "err-01",
+      "codes": ["01"],
+      "titre": "Dépression insuffisante (pressostat)",
+      "description": "Le pressostat a relevé une dépression inférieure au seuil. Cette situation est possible si la porte n'est pas fermée hermétiquement et si le tirage de la cheminée n'est pas régulier pour cause d'engorgement ou même en cas de conditions atmosphériques particulières.",
+      "solutions": [
+        "Vérifier l'état de fermeture de la porte.",
+        "Vérifier que rien ne bouche le conduit des fumées.",
+        "Vider le « T ».",
+        "Essayer de rallumer le poêle.",
+        "Si l'erreur se reproduit, contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-02",
+      "codes": ["02"],
+      "titre": "Thermostat de sécurité (température limite)",
+      "description": "Le thermostat général a détecté une anomalie de température limite.",
+      "solutions": [
+        "Attendre le refroidissement et vérifier la propreté du poêle.",
+        "Dévisser le capuchon noir du thermostat de sécurité et appuyer sur le bouton pour réarmer.",
+        "Si l'erreur se reproduit, contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-03",
+      "codes": ["03"],
+      "titre": "Échec d'allumage",
+      "description": "Cette alarme s'affiche après un non allumage. Le poêle lance automatiquement la procédure d'extinction. Les granulés dans le réservoir pourraient être épuisés.",
+      "solutions": [
+        "Ôter les granulés du brasero.",
+        "Aspirer le brasero, le cendrier et le foyer.",
+        "Effectuer une nouvelle tentative d'allumage.",
+        "En cas d'échec répété, contacter le centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-04",
+      "codes": ["04"],
+      "titre": "Perte de flamme (fumées trop froides)",
+      "description": "Cette erreur s'affiche si, durant le fonctionnement, le poêle s'arrête et la température des fumées descend sous le seuil paramétré. Les granulés dans le réservoir pourraient être épuisés.",
+      "solutions": [
+        "Vérifier s'il y a des granulés dans le réservoir.",
+        "Aspirer le brasero et essayer un nouvel allumage.",
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-05",
+      "codes": ["05", "50", "60"],
+      "titre": "Coupure de courant",
+      "description": "Cette erreur s'affiche si la tension électrique est interrompue pendant le fonctionnement du poêle. Lorsque la tension électrique sera rétablie, l'aspiration des fumées et la ventilation fonctionneront au maximum. Après le refroidissement, la phase d'allumage démarre et le cycle de démarrage repart normalement. Si pendant la période d'interruption de la tension électrique la cheminée ne fonctionne pas correctement, le poêle pourrait dégager de la fumée.",
+      "texte_incertain": "Le début de la première phrase est coupé sur la photo (« Cette ... est interrompue pendant le fonctionnement du poêle ») ; il a été complété.",
+      "solutions": [
+        "Rétablir la tension électrique dès que possible."
+      ]
+    },
+    {
+      "id": "err-06",
+      "codes": ["06"],
+      "titre": "Sonde des fumées",
+      "description": "Anomalie au niveau de la sonde des fumées. Le poêle lance la procédure d'extinction.",
+      "solutions": [
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-07",
+      "codes": ["07"],
+      "titre": "Sonde ambiante",
+      "description": "Anomalie au niveau de la sonde ambiante. Le poêle lance la procédure d'extinction.",
+      "solutions": [
+        "Vérifier dans le menu option si PROBE=INTERNAL.",
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-08",
+      "codes": ["08"],
+      "titre": "Fumées trop chaudes",
+      "description": "La température des fumées dépasse la valeur limite. Le poêle lance la procédure d'extinction.",
+      "solutions": [
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-09",
+      "codes": ["09"],
+      "titre": "Erreur de communication",
+      "description": "Erreur de communication.",
+      "solutions": [
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-10",
+      "codes": ["10"],
+      "titre": "Logiciel de la carte électronique",
+      "description": "Erreur de fonctionnement du logiciel sur la carte électronique.",
+      "solutions": [
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-11",
+      "codes": ["11"],
+      "titre": "Vitesse d'aspiration des fumées",
+      "description": "Erreur de vitesse d'aspiration des fumées.",
+      "solutions": [
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-91",
+      "codes": ["91"],
+      "titre": "Timeout serveur",
+      "description": "Cette erreur apparaît quand le serveur a mis trop de temps à répondre ; la communication avec l'écran WiFi est trop lente ou impossible.",
+      "solutions": [
+        "Vérifier votre connexion au réseau internet."
+      ]
+    },
+    {
+      "id": "err-92",
+      "codes": ["92"],
+      "titre": "Serveur injoignable",
+      "description": "La communication avec l'écran WiFi est impossible.",
+      "solutions": [
+        "Vérifier votre connexion au réseau internet."
+      ]
+    },
+    {
+      "id": "err-93",
+      "codes": ["93"],
+      "titre": "Erreur module WiFi",
+      "description": "Cette erreur apparaît si le module WiFi ne communique pas ou si la version du module n'est pas adaptée.",
+      "solutions": [
+        "Le WiFi ne peut pas fonctionner. Effectuer un RESET de l'écran WiFi BTouch.",
+        "Si l'erreur se répète, contacter l'assistance."
+      ]
+    },
+    {
+      "id": "err-94",
+      "codes": ["94"],
+      "titre": "Connexion à internet échouée",
+      "description": "La cause de cette erreur est le point d'accès à internet qui n'est pas connecté.",
+      "solutions": [
+        "En général cette erreur se résout toute seule.",
+        "Vérifiez que la position de l'écran WiFi BTouch permette de capter le signal WiFi."
+      ]
+    },
+    {
+      "id": "err-95",
+      "codes": ["95"],
+      "titre": "Erreur de communication du serveur",
+      "description": "L'écran WiFi BTouch est connecté à internet, mais la procédure de communication avec le serveur a été interrompue.",
+      "solutions": [
+        "En général cette erreur se résout toute seule.",
+        "Vérifiez que la position de l'écran WiFi BTouch permette de capter le signal WiFi."
+      ]
+    },
+    {
+      "id": "err-96",
+      "codes": ["96"],
+      "titre": "Connexion au point d'accès WiFi",
+      "description": "Erreur de connexion au point d'accès WiFi. L'écran WiFi BTouch n'a pas réussi à se connecter au point d'accès.",
+      "solutions": [
+        "En général cette erreur se résout toute seule.",
+        "Vérifiez que la position de l'écran WiFi BTouch permette de capter le signal WiFi."
+      ]
+    },
+    {
+      "id": "err-97",
+      "codes": ["97"],
+      "titre": "Erreur interne du panneau WiFi BTouch",
+      "description": "Erreur interne du panneau WiFi BTouch.",
+      "solutions": [
+        "Contacter un centre d'assistance."
+      ]
+    },
+    {
+      "id": "err-98",
+      "codes": ["98"],
+      "titre": "Initialisation du module WiFi",
+      "description": "Erreur d'initialisation du module WiFi.",
+      "solutions": [
+        "Cette erreur affecte le bon fonctionnement du WiFi. Effectuez un reset de l'écran WiFi BTouch.",
+        "Si l'erreur persiste, contacter l'assistance."
+      ]
+    }
+  ],
+  "icones": [
+    {"id": "pre-purge", "nom": "PRE-PURGE", "symbole": "ventilateur", "description": "Pré-ventilation", "etat": "Preventilation"},
+    {"id": "ignition", "nom": "IGNITION", "symbole": "éclair", "description": "Mise en marche / chargement du pellet", "etat": "Allumage"},
+    {"id": "warm-up", "nom": "WARM-UP", "symbole": "flamme", "description": "Stabilisation de la flamme", "etat": "Prechauffage"},
+    {"id": "flame-on", "nom": "FLAME ON", "symbole": "flamme", "description": "Flamme stable", "etat": "Combustion"},
+    {"id": "econ", "nom": "ECON", "symbole": "flamme", "description": "Fonctionnement Éco (puissance au minimum)", "etat": "Mode economique"},
+    {"id": "temp-ok", "nom": "TEMP. OK", "symbole": null, "description": "Température ambiante atteinte", "etat": null},
+    {"id": "no-timer", "nom": "NO TIMER", "symbole": null, "description": "Mode AUTO activé mais sans programme", "etat": null},
+    {"id": "timer", "nom": "TIMER", "symbole": "horloge", "description": "Mode AUTO activé avec programme", "etat": null},
+    {"id": "cooling", "nom": "COOLING", "symbole": "ventilateur", "description": "Arrêt (refroidissement)", "etat": "Refroidissement"},
+    {"id": "nettoyage-brasier", "nom": "FLAME ON", "symbole": "brosse", "description": "Phase de nettoyage du brasier", "etat": "Nettoyage"},
+    {"id": "surchauffe", "nom": null, "symbole": "thermomètre", "description": "Surchauffe", "etat": "Surchauffe"},
+    {"id": "service", "nom": "SERVICE", "symbole": "clé", "description": "Demande d'entretien", "etat": null,
+     "note": "Le poêle a atteint 2000 heures de fonctionnement : faire effectuer l'entretien par un professionnel (section 16.3)."},
+    {"id": "attendre-refroidissement", "nom": null, "symbole": "sablier", "description": "Attendre refroidissement", "etat": null},
+    {"id": "wifi-absent", "nom": null, "symbole": "croix", "description": "Pour les poêles avec le WiFi : absence de connexion", "etat": null},
+    {"id": "wifi-ok", "nom": null, "symbole": "ondes WiFi", "description": "Pour les poêles avec le WiFi : connexion OK", "etat": null},
+    {"id": "modif-ecran", "nom": null, "symbole": "maison", "description": "Pour les poêles avec le WiFi : une modification a été effectuée par le biais de l'écran WiFi (attente environ 1 minute)", "etat": null},
+    {"id": "modif-application", "nom": null, "symbole": "coche", "description": "Pour les poêles avec le WiFi : une modification a été effectuée par le biais de l'application (attente environ 1 minute)", "etat": null}
+  ],
+  "entretien": {
+    "titre": "Entretien annuel (section 16.3)",
+    "texte": "En fin de saison de chauffe, et toutes les 2000 h, il est nécessaire de faire appel à votre installateur ou à un autre professionnel du chauffage pour effectuer l'entretien annuel du poêle et le ramonage du conduit.",
+    "points": [
+      "Nettoyage des échangeurs.",
+      "Nettoyage complet et examen de tous les composants de l'appareil.",
+      "Ramonage du conduit de cheminée. Selon les règlements sanitaires départementaux, il est possible que deux ramonages annuels (dont un pendant la saison de chauffe) soient imposés.",
+      "Le professionnel devra remettre un certificat de ramonage à l'usager.",
+      "Vider le réservoir de tous granulés pour éviter une prise d'humidité qui peut, au prochain allumage, provoquer le blocage du système d'alimentation en combustible.",
+      "Aspirer les résidus de granulés et la sciure dans le fond du réservoir.",
+      "ATTENTION : toutes les opérations d'entretien et de nettoyage se font OBLIGATOIREMENT avec l'appareil hors tension et complètement froid."
+    ],
+    "avertissements": [
+      "L'entretien annuel et les ramonages sont obligatoires et doivent être réalisés par un professionnel.",
+      "Si votre poêle affiche l'icône clé (SERVICE), il indique qu'il a atteint les 2000 heures de fonctionnement. Vous devez faire effectuer un entretien par un professionnel."
+    ]
+  },
+  "cartes": [
+    {
+      "id": "carte-standard",
+      "titre": "Schéma de branchement de la carte (section 18)",
+      "note": "Sur la photo, la colonne « Connexion / Composant » est décalée d'une ligne par rapport aux sigles ; l'alignement ci-dessous suit le schéma (ACC = bougie, COCLEA = vis sans fin, FUMI = fumées, SCAMB. = échangeur).",
+      "broches": [
+        {"connecteur": "J6", "type": "Line", "sigle": "ALIMENT. F. N.", "composant": "Alimentation carte 230 V"},
+        {"connecteur": "J1", "type": "gnd", "sigle": "TERRA", "composant": "Connexion terre"},
+        {"connecteur": "J5", "type": "out 230", "sigle": "ACC", "composant": "Bougie d'allumage"},
+        {"connecteur": "J5", "type": "out 230", "sigle": "M. COCLEA", "composant": "Moteur vis sans fin"},
+        {"connecteur": "J6", "type": "out 230", "sigle": "M. FUMI", "composant": "Moteur fumées"},
+        {"connecteur": "J6", "type": "out 230", "sigle": "M. SCAMB.", "composant": "Ventilateur échangeur"},
+        {"connecteur": "J5", "type": "(I)", "sigle": "P.A.", "composant": "Dépressostat"},
+        {"connecteur": "J5", "type": "(I)", "sigle": "T.S.", "composant": "Thermostat de sécurité réservoir"},
+        {"connecteur": "J4", "type": "I", "sigle": "TC1", "composant": "Sonde des fumées"},
+        {"connecteur": "J2", "type": "I", "sigle": "ENCODER", "composant": "Encodeur ventilateur des fumées (GND, +5V, HALL)"},
+        {"connecteur": "J9", "type": "I/O", "sigle": "DISPLAY", "composant": "Écran"},
+        {"connecteur": "J4", "type": "I", "sigle": "THERM.", "composant": "Thermostat d'ambiance (sur demande)"},
+        {"connecteur": null, "type": null, "sigle": "FUSIBILE", "composant": "Fusible de 3,15 A"}
+      ]
+    },
+    {
+      "id": "carte-wifi",
+      "titre": "Schéma de branchement de la carte des poêles WiFi (section 19)",
+      "modele": "Brahma Eco Base Pellet 1035, 230 VAC 50 Hz",
+      "note": "Tableau d'origine en italien, traduit. Le libellé du livret est dans « libelle_livret ».",
+      "broches": [
+        {"connecteur": "J1", "type": "Stelvio", "broches": "1", "composant": "Connexion de terre fonctionnelle", "libelle_livret": "Connessione di terra funzionale"},
+        {"connecteur": "J1", "type": "Stelvio", "broches": "2", "composant": "Connexion du neutre", "libelle_livret": "Connessione di neutro"},
+        {"connecteur": "J1", "type": "Stelvio", "broches": "3", "composant": "Connexion de la ligne (phase)", "libelle_livret": "Connessione di linea"},
+        {"connecteur": "J4", "type": "Lumberg", "broches": "4", "composant": "Neutre de l'allumeur (résistance)", "libelle_livret": "Neutro accenditore (RESISTENZA)"},
+        {"connecteur": "J4", "type": "Lumberg", "broches": "5", "composant": "Phase non filtrée de l'allumeur (résistance)", "libelle_livret": "Fase, non filtrata, accenditore (RESISTENZA)"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "6", "composant": "Phase filtrée", "libelle_livret": "Fase filtrata"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "6-13", "composant": "TS (thermostat de sécurité)", "libelle_livret": "TS (termostato di sicurezza)"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "7", "composant": "Neutre filtré, vis sans fin", "libelle_livret": "Neutro filtrato, COCLEA"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "8", "composant": "Phase filtrée, vis sans fin", "libelle_livret": "Fase filtrata, COCLEA"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "9", "composant": "Neutre filtré, échangeur", "libelle_livret": "Neutro filtrato, SCAMBIATORE"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "10", "composant": "Neutre filtré, ventilateur des fumées", "libelle_livret": "Neutro filtrate VENTILATORE FUMI"},
+        {"connecteur": "J7", "type": "Lumberg", "broches": "11-12", "composant": "APS (pressostat d'air)", "libelle_livret": "APS (pressostato aria)"},
+        {"connecteur": "J3", "type": "Lumberg", "broches": "33-37", "composant": "Communication avec le BTouch", "libelle_livret": "Comunicazione con Btouch"},
+        {"connecteur": "J9", "type": "Lumberg", "broches": "25-26", "composant": "Température ambiante (sonde NTC)", "libelle_livret": "Room temp (sonda NTC)"},
+        {"connecteur": "J8", "type": "Lumberg", "broches": "23-24", "composant": "Thermocouple des fumées (type J)", "libelle_livret": "Termocoppia fumi (Tipo J)"},
+        {"connecteur": "J5", "type": "Lumberg", "broches": "18", "composant": "GND (encodeur du ventilateur des fumées)", "libelle_livret": "GND"},
+        {"connecteur": "J5", "type": "Lumberg", "broches": "17", "composant": "+5 V (encodeur du ventilateur des fumées)", "libelle_livret": "+5V"},
+        {"connecteur": "J5", "type": "Lumberg", "broches": "16", "composant": "Capteur à effet Hall du ventilateur", "libelle_livret": "(HALL SENSORE FAN)"},
+        {"connecteur": "J13", "type": "Faston", "broches": null, "composant": "Connexion de terre fonctionnelle", "libelle_livret": "Connessione di terra funzionale"}
+      ]
+    }
+  ]
+}

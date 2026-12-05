@@ -103,8 +103,19 @@ en auto, 02 = retour en manuel, 01 = allumage, 2A = extinction). L'origine `FFFF
 l'application ou à la télécommande, la MAC à une écriture de l'intégration.
 Le journal et `realtime.txt` arrivent avec un peu de retard.
 
+## Livret du poêle
+
+Les erreurs (ERR 01 à ERR 98, description et solutions), les icônes de l'écran,
+l'entretien annuel et les schémas de branchement de la carte, retranscrits du
+livret d'instructions, sont dans [`docs/LIVRET.md`](docs/LIVRET.md).
+La source de ces données est
+[`livret_fr.json`](custom_components/magic_stove/livret/livret_fr.json) ;
+après une modification, régénérer la page avec `python3 tools/build_docs.py`.
+
 ## Historique
 
+- **0.5.2** : données du livret (erreurs, icônes, entretien, branchements) et
+  leur documentation ; aucun changement de comportement.
 - **0.5.1** : identique à 0.5.0 (version de démonstration de la mise à jour).
 - **0.5.0** : boutons Allumer / Éteindre et capteur « Allumé » ; marche/arrêt et
   bloc de paramètres recopiés depuis `realtime.txt` à chaque commande (un débit
