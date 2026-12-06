@@ -115,6 +115,9 @@ schémas de branchement de la carte. Quand Home Assistant est ouvert, l'onglet
 affiche l'état et le défaut en cours du poêle et met en avant la fiche
 concernée.
 
+Sur la carte de l'appareil (*Paramètres → Appareils et services → Magic
+Stove → Bestove*), le bouton **Visiter** (0.6.1) ouvre directement cet onglet.
+
 Quand le poêle signale un défaut, une alerte apparaît aussi dans
 *Paramètres → Réparations* avec l'explication, les solutions et un lien vers
 la fiche. Elle disparaît d'elle-même quand le défaut n'est plus signalé.
@@ -140,6 +143,8 @@ après une modification, régénérer la page avec `python3 tools/build_docs.py`
 
 ## Historique
 
+- **0.6.1** : bouton **Visiter** sur la carte de l'appareil, qui ouvre l'onglet
+  « Poêle – livret » ; aucun changement de comportement.
 - **0.6.0** : codes du journal liés aux erreurs (01, 2A, 2E, 37) documentés,
   sans commande ; onglet « Poêle – livret » dans Home Assistant (une fiche par
   erreur, icônes, entretien, carte électronique), capteur « Défaut

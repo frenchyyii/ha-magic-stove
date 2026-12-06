@@ -57,6 +57,21 @@ async def test_fault_is_explained(hass, hass_client):
     assert "poele-livret" not in hass.data["frontend_panels"]
 
 
+async def test_device_card_links_to_livret(hass):
+    from homeassistant.helpers import device_registry as dr
+
+    await _setup(hass, RT_OK)
+    device = dr.async_get(hass).async_get_device(identifiers={("magic_stove", "aabbccddeeff")})
+    assert device is not None
+    assert device.configuration_url == "homeassistant://poele-livret"
+
+
+async def test_livret_link_matches_panel_path(hass):
+    from custom_components.magic_stove import const, livret
+
+    assert const.LIVRET_LINK == "homeassistant://" + livret.PANEL_PATH
+
+
 async def test_no_fault_no_issue(hass):
     await _setup(hass, RT_OK)
     assert hass.states.get("sensor.bestove_bravo_defaut_explication").state == "Aucun défaut"
