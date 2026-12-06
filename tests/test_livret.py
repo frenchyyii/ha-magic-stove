@@ -122,6 +122,15 @@ def test_panel_files_exist():
     assert livret.PAGE_URL == livret.STATIC_URL + "/index.html"
 
 
+def test_panel_has_back_button():
+    page = (ROOT / "custom_components/magic_stove/livret/index.html").read_text(encoding="utf-8")
+    assert 'id="retour"' in page and "Retour au poêle" in page
+    assert '.get("retour")' in page
+    # Seuls les chemins internes à Home Assistant sont acceptés
+    assert 'q.charAt(0) === "/" && q.charAt(1) !== "/"' in page
+    assert "callService" not in page
+
+
 def test_acknowledgement_value_is_documented_only():
     vals = {v["valeur"]: v for v in DATA["journal"]["valeurs"]}
     assert vals["37"]["signification"] == "Déverrouillage / acquittement de l'erreur"

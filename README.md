@@ -115,6 +115,10 @@ schémas de branchement de la carte. Quand Home Assistant est ouvert, l'onglet
 affiche l'état et le défaut en cours du poêle et met en avant la fiche
 concernée.
 
+En haut de l'onglet, le bouton **← Retour au poêle** (0.6.2) ramène à la page
+d'où l'on vient. Un tableau de bord peut ouvrir l'onglet avec
+`/poele-livret?retour=/chemin/de/la/vue` : le bouton ramène alors à cette vue.
+
 Sur la carte de l'appareil (*Paramètres → Appareils et services → Magic
 Stove → Bestove*), le bouton **Visiter** (0.6.1) ouvre directement cet onglet.
 
@@ -143,6 +147,8 @@ après une modification, régénérer la page avec `python3 tools/build_docs.py`
 
 ## Historique
 
+- **0.6.2** : bouton **← Retour au poêle** en haut de l'onglet « Poêle – livret »
+  (paramètre `?retour=` pour revenir à une vue de tableau de bord).
 - **0.6.1** : bouton **Visiter** sur la carte de l'appareil, qui ouvre l'onglet
   « Poêle – livret » ; aucun changement de comportement.
 - **0.6.0** : codes du journal liés aux erreurs (01, 2A, 2E, 37) documentés,

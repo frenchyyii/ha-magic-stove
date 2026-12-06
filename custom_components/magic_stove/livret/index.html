@@ -24,6 +24,8 @@
   header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 14px; }
   header h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
   header .sub { color: var(--muted); font-size: 13px; }
+  .retour { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; font-size: 14px; }
   .live { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
     font-size: 13px; font-weight: 600; background: var(--card); border: 1px solid var(--line);
@@ -98,6 +100,7 @@
 <body>
 <div class="wrap">
   <header>
+    <a class="retour" id="retour" href="/" target="_top">← Retour au poêle</a>
     <div>
       <h1>🔥 Livret du poêle</h1>
       <div class="sub" id="source"></div>
@@ -280,6 +283,32 @@
     });
     renderLive();
   }
+
+  // Bouton « Retour au poêle » : revient à la page d'où l'on vient.
+  // Un tableau de bord peut ouvrir l'onglet avec ?retour=/chemin/de/la/vue.
+  function retourPath() {
+    try {
+      var q = new URLSearchParams(window.parent.location.search).get("retour");
+      if (q && q.charAt(0) === "/" && q.charAt(1) !== "/" && q.indexOf("\\") < 0) return q;
+    } catch (e) { /* page ouverte hors de Home Assistant */ }
+    return null;
+  }
+  (function () {
+    var a = document.getElementById("retour"), path = retourPath();
+    if (path) a.setAttribute("href", path);
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var p = retourPath();
+      try {
+        if (!p && window.parent !== window && window.parent.history.length > 1) {
+          window.parent.history.back();
+          return;
+        }
+        window.parent.history.pushState(null, "", p || "/");
+        window.parent.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+      } catch (e) { window.top.location.href = p || "/"; }
+    });
+  })();
 
   if (!document.documentElement.dataset.theme && window.matchMedia &&
       window.matchMedia("(prefers-color-scheme: dark)").matches) {
